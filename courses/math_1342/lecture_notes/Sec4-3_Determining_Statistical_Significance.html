@@ -206,21 +206,21 @@
 <div class="slide">
   <span class="timing">~2 min</span>
   <span class="tag tag-amber story-tag">Meet the Study</span>
-  <h2>Red-Wine Pills for Pocket-Sized Primates</h2>
+  <h2>Smile and You&rsquo;ll Get Off Easier?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/grey_mouse_lemur.jpg" alt="A grey mouse lemur with huge round eyes clinging to a tree trunk at night in Madagascar">
-      <span class="credit">Photo: Charles J. Sharp, CC BY-SA 3.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Gray_mouse_lemur_microcebus_murinus.jpg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/smiling_teen.jpg" alt="A young man with shaggy brown hair grinning at the camera">
+      <span class="credit">Photo: ProperAndPolite, CC BY-SA 4.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Happy_Young_Smiling_Teenage_Boy.jpg" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-accent3">
       <ul>
-        <li><strong>Grey mouse lemurs</strong> are among the smallest primates on Earth, native to Madagascar. The study animals weighed about 130 g (under 5 oz) and lived in a lab colony in Brunoy, France.</li>
-        <li>Fun fact: when days get short, these lemurs fatten up for winter &mdash; their weight can nearly <strong>double in a few weeks</strong>.</li>
-        <li>In 2010, Fabien Dal-Pan, St&eacute;phane Blanc and Fabienne Aujard fed <strong>six male lemurs</strong> resveratrol (the red-wine compound) for <strong>4 weeks</strong> during that fattening season.</li>
-        <li>Each lemur was measured before and after, so every animal served as its own comparison.</li>
+        <li>Psychologists <strong>Marianne LaFrance and Marvin Hecht</strong> asked: if you get caught breaking a rule, does <strong>smiling</strong> help?</li>
+        <li>College students played members of a <strong>campus disciplinary panel</strong> judging a student accused of <strong>cheating</strong>. Each got the same case file, with a photo of the accused student.</li>
+        <li>The twist: in the photo, the accused was either <strong>smiling</strong> or had a <strong>neutral</strong> face, assigned at random.</li>
+        <li>Each &ldquo;panel member&rdquo; then chose a punishment, which became a <strong>leniency score</strong> (higher = more forgiving).</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> with only six animals, chance could easily fool us. The next slide uses each test&rsquo;s p-value to decide which results count as significant.</div>
-      <div class="source">Source: Dal-Pan, Blanc &amp; Aujard, &ldquo;Resveratrol suppresses body mass gain in a seasonal non-human primate model of obesity,&rdquo; <em>BMC Physiology</em> 10:11, 2010. (A &ldquo;primate model&rdquo; means lemurs stand in for humans.)</div>
+      <div class="why"><b>Why it matters:</b> a smile is a small thing. Is the difference big enough to be more than chance? The next slide uses the p-value and \(\alpha\) to decide.</div>
+      <div class="source">Source: LaFrance &amp; Hecht, &ldquo;Why Smiles Generate Leniency,&rdquo; <em>Personality and Social Psychology Bulletin</em> 21(3), 1995. Data: Lock5 <em>Smiles</em> dataset.</div>
     </div>
   </div>
 </div>
@@ -228,7 +228,7 @@
 <!-- Slide 5: Statistical Significance -->
 <div class="slide">
   <h2>Statistical Significance</h2>
-  <p class="subtitle">Example 1: Red Wine and Weight Loss</p>
+  <p class="subtitle">Example 1: Smiles and Leniency</p>
   <div class="grid-2" style="flex: none; margin-bottom: 14px;">
     <div class="card card-accent">
       <h3>Definition</h3>
@@ -237,22 +237,21 @@
       </div>
     </div>
     <div class="card card-accent3">
-      <h3>The Resveratrol Study</h3>
-      <p class="step-note">Resveratrol, an ingredient in red wine and grapes, has been shown to promote weight loss in animals. In one study, a sample of lemurs had various measurements taken before and after receiving resveratrol supplements for 4 weeks.</p>
-      <p class="step-note">Use a 5% significance level: \(\alpha = 0.05\).</p>
+      <h3>The Smiles Study</h3>
+      <p class="step-note">34 &ldquo;panel members&rdquo; saw a smiling photo and 34 saw a neutral one. Mean leniency: smile \(\bar{x}_s = 4.91\), neutral \(\bar{x}_n = 4.12\), a difference of \(0.79\).</p>
+      <p class="step-note">\(H_0: \mu_s = \mu_n\) &nbsp; vs. &nbsp; \(H_a: \mu_s &gt; \mu_n\). A randomization test gives <strong>p-value \(\approx 0.024\)</strong>.</p>
     </div>
   </div>
   <div class="card table-card tight" style="flex: none; padding: 12px 18px;">
     <table style="margin-top: 0;">
-      <tr><th>Test</th><th style="white-space: nowrap;">p-value</th><th>Decision</th><th>Conclusion in context</th></tr>
-      <tr><td>(a) Mean resting metabolic rate (calories burned at rest) is <strong>higher</strong> after treatment</td><td>0.013</td><td style="color: var(--green); font-weight: 700;">Reject \(H_0\)</td><td>Evidence that mean resting metabolic rate is higher after treatment</td></tr>
-      <tr><td>(b) Mean body mass is <strong>lower</strong> after treatment</td><td>0.007</td><td style="color: var(--green); font-weight: 700;">Reject \(H_0\)</td><td>Evidence that mean body mass is lower after treatment</td></tr>
-      <tr><td>(c) Locomotor activity (how much they move around) <strong>changes</strong> after treatment</td><td>0.980</td><td style="color: var(--amber); font-weight: 700; white-space: nowrap;">Do not reject \(H_0\)</td><td>Not enough evidence that locomotor activity changes after treatment</td></tr>
-      <tr><td>(d) Mean food intake <strong>changes</strong> after treatment</td><td>0.035</td><td style="color: var(--green); font-weight: 700;">Reject \(H_0\)</td><td>Evidence that mean food intake changes after treatment</td></tr>
+      <tr><th>Significance level</th><th>Compare</th><th>Decision</th><th>Conclusion in context</th></tr>
+      <tr><td>(a) \(\alpha = 0.10\)</td><td>\(0.024 &lt; 0.10\)</td><td style="color: var(--green); font-weight: 700;">Reject \(H_0\)</td><td>Evidence that a smile leads to more lenient punishment</td></tr>
+      <tr><td>(b) \(\alpha = 0.05\)</td><td>\(0.024 &lt; 0.05\)</td><td style="color: var(--green); font-weight: 700;">Reject \(H_0\)</td><td>Evidence that a smile leads to more lenient punishment</td></tr>
+      <tr><td>(c) \(\alpha = 0.01\)</td><td>\(0.024 &gt; 0.01\)</td><td style="color: var(--amber); font-weight: 700; white-space: nowrap;">Do not reject \(H_0\)</td><td>Not enough evidence that a smile leads to more lenient punishment</td></tr>
     </table>
   </div>
   <div class="callout" style="margin-top: 12px; padding: 12px 20px;">
-    <strong>(e) At a 1% level</strong> (\(\alpha = 0.01\)), only test (b) is significant, since \(0.007 < 0.01\). Tests (a) and (d) are significant at 5% but not at 1%.
+    <strong>(d) Same data, different decision:</strong> the p-value never changes, but the decision depends on the \(\alpha\) we chose <em>before</em> looking. And because the smile was randomly assigned, a significant result supports <strong>cause and effect</strong>: the smile itself made panels more forgiving.
   </div>
 </div>
 
@@ -303,8 +302,8 @@
   <div class="grid-2">
     <div class="card card-green">
       <h3>When We Reject \(H_0\)</h3>
-      <p class="step-note"><strong>Example:</strong> Testing whether resveratrol helps with weight loss. p-value = 0.04, \(\alpha = 0.05\).</p>
-      <p style="font-size: 16px; line-height: 1.5;">"We reject \(H_0\). There is sufficient evidence that resveratrol is associated with weight loss."</p>
+      <p class="step-note"><strong>Example:</strong> Testing whether smiling leads to more leniency. p-value = 0.024, \(\alpha = 0.05\).</p>
+      <p style="font-size: 16px; line-height: 1.5;">"We reject \(H_0\). There is sufficient evidence that a smile leads to more lenient punishment."</p>
     </div>
     <div class="card card-amber">
       <h3>When We Do Not Reject \(H_0\)</h3>
