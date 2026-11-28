@@ -223,7 +223,7 @@
 
 <div class="slide">
   <h2>Example: Bar Chart &amp; Pie Chart</h2>
-  <p class="subtitle">Cell phone types among 2253 respondents.</p>
+  <p class="subtitle">&ldquo;Have you ever used ChatGPT for your schoolwork?&rdquo; Pew Research Center asked 1,391 U.S. teens (ages 13&ndash;17) in fall 2024.</p>
   <div class="grid-2">
     <div class="card card-accent">
       <h3>Bar Chart</h3>
@@ -234,14 +234,15 @@
       <div id="chart-cell-pie"></div>
     </div>
   </div>
+  <p class="source">Source: Pew Research Center, &ldquo;About a quarter of U.S. teens have used ChatGPT for schoolwork &ndash; double the share in 2023,&rdquo; Jan. 15, 2025 (survey Sept. 18 &ndash; Oct. 10, 2024). Percents add to 99% because of rounding. In 2023 only 13% said yes.</p>
   <script>
     StatGraphs.barChart('#chart-cell-bar',
-      ['Android', 'iPhone', 'Blackberry', 'Non-Smart', 'No Phone'],
-      [458, 437, 141, 924, 293],
-      { width: 470, height: 240, yLabel: 'Count', max: 1000, padLeft: 52 });
+      ['Yes', 'No', "Never heard of it"],
+      [26, 52, 21],
+      { width: 470, height: 240, yLabel: 'Percent of teens', max: 60, padLeft: 52 });
     StatGraphs.pieChart('#chart-cell-pie',
-      ['Android', 'iPhone', 'Blackberry', 'Non-Smartphone', 'No Cell Phone'],
-      [458, 437, 141, 924, 293],
+      ['Yes, used it', 'No', "Haven't heard of ChatGPT"],
+      [26, 52, 21],
       { width: 470, height: 240 });
   </script>
 </div>
