@@ -346,56 +346,52 @@
 <div class="slide">
   <span class="timing">~2 min</span>
   <span class="tag tag-amber story-tag">Meet the Study</span>
-  <h2>The Cuckoo in the Nest</h2>
+  <h2>Oscar, Nobel, or Olympic Gold &mdash; Who Works Out?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/reed_warbler_feeding_cuckoo.jpg" alt="A small reed warbler feeding an insect to a much larger common cuckoo chick that fills the warbler's nest">
-      <span class="credit">Photo: Per Harald Olsen, CC BY-SA 3.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Reed_warbler_cuckoo.jpg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/olympic_gold_medal_2012.jpg" alt="A London 2012 Olympic gold medal held in a hand">
+      <span class="credit">Photo: carlinmack, CC0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:2012_Olympic_Gold_Medal.jpg" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-amber">
       <ul>
-        <li>The common cuckoo is a <strong>brood parasite</strong>: it never raises its own young. The female lays her egg in another species&#8217; nest &mdash; often a dunnock (hedge sparrow), meadow pipit, or reed warbler.</li>
-        <li>The cuckoo chick hatches first, balances each of the host&#8217;s eggs on its back, and <strong>heaves them out of the nest</strong>. Nobody teaches it how.</li>
-        <li>The foster parents keep feeding it even when it is <strong>two or three times their size</strong> (pictured: a reed warbler feeding its &#8220;baby&#8221;).</li>
-        <li>In <strong>1902</strong>, O.&nbsp;H. Latter published measurements of cuckoo eggs found in different hosts&#8217; nests in the first volume of <em>Biometrika</em>, the new statistics journal founded by Galton, Pearson and Weldon (founders of modern statistics).</li>
+        <li>Remember the <strong>StudentSurvey</strong> from Section 7.2? 362 intro-stats students said which award they would most like to win: an <strong>Academy Award</strong>, a <strong>Nobel Prize</strong>, or an <strong>Olympic gold medal</strong>.</li>
+        <li>The same survey asked: <strong>how many hours a week do you exercise?</strong> Answers ran from 0 to 40 hours.</li>
+        <li>You might guess the would-be Olympians exercise more. But is the gap between the groups bigger than the ordinary student-to-student variation <em>within</em> each group?</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> cuckoo eggs often mimic the host&#8217;s eggs. Does egg <strong>size</strong> depend on the host too? That means comparing <strong>six</strong> means at once.</div>
-      <div class="source">Sources: Latter, <em>Biometrika</em> 1(2), 1902; RSPB (Royal Society for the Protection of Birds); BBC Countryfile.</div>
+      <div class="why"><b>Why it matters:</b> there are <strong>three</strong> groups, so a single difference in means isn&rsquo;t enough. ANOVA compares all three means at once.</div>
+      <div class="source">Data: Lock5 <em>StudentSurvey</em> dataset (from our textbook).</div>
     </div>
   </div>
 </div>
 
 <div class="slide">
-  <h2>Cuckoo Egg Example</h2>
-  <p class="subtitle">Latter&rsquo;s real 1902 data: the lengths of 120 cuckoo eggs found in the nests of six host-bird species.</p>
+  <h2>Exercise by Award Example</h2>
+  <p class="subtitle">Weekly exercise hours for 361 students, grouped by the award they would most like to win (one student skipped the exercise question).</p>
   <div class="grid-2">
     <div class="card card-accent table-card">
       <table>
-        <tr><th>Host species</th><th>Mean (mm)</th><th>SD (mm)</th><th>\(n\)</th></tr>
-        <tr><td>Wren</td><td>21.12</td><td>0.75</td><td>15</td></tr>
-        <tr><td>Meadow Pipit</td><td>22.29</td><td>0.92</td><td>45</td></tr>
-        <tr><td>Robin</td><td>22.56</td><td>0.68</td><td>16</td></tr>
-        <tr><td>Pied Wagtail</td><td>22.89</td><td>1.07</td><td>15</td></tr>
-        <tr><td>Tree Pipit</td><td>23.08</td><td>0.88</td><td>15</td></tr>
-        <tr><td>Hedge Sparrow</td><td>23.11</td><td>1.05</td><td>14</td></tr>
+        <tr><th>Preferred award</th><th>Mean (hr/wk)</th><th>SD (hr/wk)</th><th>\(n\)</th></tr>
+        <tr><td>Academy Award</td><td>6.81</td><td>4.09</td><td>31</td></tr>
+        <tr><td>Nobel Prize</td><td>6.96</td><td>4.74</td><td>148</td></tr>
+        <tr><td>Olympic gold</td><td>11.14</td><td>5.98</td><td>182</td></tr>
       </table>
     </div>
     <div class="card card-green">
       <div class="tag tag-blue">Question</div>
-      <div class="step-note">Do mean cuckoo egg lengths differ across the six host-bird groups?</div>
+      <div class="step-note">Does mean weekly exercise differ across the three award groups?</div>
       <div class="tag tag-purple">Hypotheses</div>
       <div class="formula-box">
         \[
-          H_0:\mu_1=\mu_2=\mu_3=\mu_4=\mu_5=\mu_6
+          H_0:\mu_A=\mu_N=\mu_O
         \]
       </div>
-      <div class="step-note">In words: the population mean cuckoo egg length is the same for all six host-bird species.</div>
+      <div class="step-note">In words: students who prefer each award exercise the same number of hours per week, on average.</div>
       <div class="formula-box">
         \[
           H_a:\text{at least one population mean differs}
         \]
       </div>
-      <div class="step-note">In words: at least one host-bird species has a different population mean cuckoo egg length.</div>
+      <div class="step-note">In words: at least one award group has a different mean number of exercise hours.</div>
     </div>
   </div>
 </div>
@@ -428,27 +424,28 @@
 </div>
 
 <div class="slide">
-  <h2>Cuckoo Egg ANOVA Numbers</h2>
+  <h2>Exercise ANOVA Numbers</h2>
   <p class="subtitle">Use the following sums of squares and degrees of freedom to build the ANOVA table.</p>
   <div class="grid-2">
     <div class="card card-accent table-card">
       <table>
         <tr><th>Source</th><th>df</th><th>SS</th></tr>
-        <tr><td>Groups</td><td>5</td><td>42.81</td></tr>
-        <tr><td>Error</td><td>114</td><td>93.41</td></tr>
-        <tr><td>Total</td><td>119</td><td>136.22</td></tr>
+        <tr><td>Groups</td><td>2</td><td>1597.92</td></tr>
+        <tr><td>Error</td><td>358</td><td>10266.27</td></tr>
+        <tr><td>Total</td><td>360</td><td>11864.19</td></tr>
       </table>
+      <div class="step-note">\(k = 3\) groups and \(n = 361\) students: \(df_{G} = 3-1 = 2\), \(df_{E} = 361-3 = 358\).</div>
     </div>
     <div class="card card-green">
       <div class="tag tag-blue">Mean Squares</div>
       <div class="formula-box">
         \[
-          MSG=\frac{42.81}{5}\approx 8.56
+          MSG=\frac{1597.92}{2}\approx 798.96
         \]
       </div>
       <div class="formula-box">
         \[
-          MSE=\frac{93.41}{114}\approx 0.819
+          MSE=\frac{10266.27}{358}\approx 28.68
         \]
       </div>
     </div>
@@ -463,7 +460,7 @@
       <h3>Calculation</h3>
       <div class="formula-box">
         \[
-          F=\frac{8.56}{0.819}\approx 10.45
+          F=\frac{798.96}{28.68}\approx 27.86
         \]
       </div>
       <div class="step-note">A value this large means the group means are much farther apart than we would expect from within-group noise alone.</div>
@@ -472,13 +469,13 @@
       <h3>p-Value</h3>
       <ul class="small">
         <li><strong>1.</strong> Go to <a href="https://www.lock5stat.com/StatKey/" target="_blank" style="color:var(--accent);">lock5stat.com/StatKey</a>; under <strong>Theoretical Distributions</strong>, choose <strong>F</strong> (the right-skewed curve used for F-statistic p-values).</li>
-        <li><strong>2.</strong> Set numerator df (groups, \(k-1\)) to <strong>5</strong> and denominator df <span style="white-space:nowrap">(error, \(n-k\))</span> to <strong>114</strong>; check <strong>Right Tail</strong>.</li>
-        <li><strong>3.</strong> Change the axis box to <strong>10.45</strong>. The tail area is about <strong>0.00000003</strong>.</li>
+        <li><strong>2.</strong> Set numerator df (groups, \(k-1\)) to <strong>2</strong> and denominator df <span style="white-space:nowrap">(error, \(n-k\))</span> to <strong>358</strong>; check <strong>Right Tail</strong>.</li>
+        <li><strong>3.</strong> Change the axis box to <strong>27.86</strong>. The tail area shows as <strong>0.000</strong>: it is about 0.000000000006.</li>
       </ul>
       <div class="callout">
-        With \(df=5\) and \(114\), \(F\approx 10.45\) gives a <span style="white-space:nowrap">p-value \(\approx 0.00000003\),</span> far below \(0.05\), so we reject \(H_0\).
+        With \(df=2\) and \(358\), \(F\approx 27.86\) gives a p-value of essentially \(0\), far below \(0.05\), so we reject \(H_0\).
       </div>
-      <div class="step-note">Conclusion: there is strong evidence that mean cuckoo egg length is not the same for all host-bird groups.</div>
+      <div class="step-note">Conclusion: there is strong evidence that mean weekly exercise is not the same for all three award groups (the Olympic group stands out). This is an observational survey, so it shows an <strong>association</strong>, not that wanting a medal <em>causes</em> more exercise.</div>
     </div>
   </div>
 </div>
@@ -493,7 +490,7 @@
     </div>
     <div class="card card-amber">
       <div class="big-number">Spread</div>
-      <div class="stat-label">Group standard deviations should be similar. A rough rule: the largest SD should not exceed twice the smallest. Cuckoo eggs: \(1.07/0.68\approx 1.57<2\), so this is fine.</div>
+      <div class="stat-label">Group standard deviations should be similar. A rough rule: the largest SD should not exceed twice the smallest. Exercise example: \(5.98/4.09\approx 1.46<2\), so this is fine.</div>
     </div>
     <div class="card card-green">
       <div class="big-number">Random</div>
