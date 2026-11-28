@@ -365,109 +365,115 @@
 <div class="slide">
   <span class="timing">~2 min</span>
   <span class="tag tag-amber story-tag">Meet the Study</span>
-  <h2>Is There a Chemical Message in Tears?</h2>
+  <h2>Does a Quiz Make Your Heart Race?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/dried_tear_micrograph.jpg" alt="A dried tear seen under a microscope: feathery blue crystal patterns">
-      <span class="credit">Photo (a dried tear under a microscope): Nicola Swietkowiak, CC BY-SA 4.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Allismicro_crystalized_sad_tear_drop_2.jpeg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/radial_pulse.jpg" alt="Two fingers pressed on the inside of a person's wrist to take a pulse, with a heart monitor glowing in the background">
+      <span class="credit">Photo: U.S. Air Force Staff Sgt. Jeanette Copeland, Public domain, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Radial_pulse.jpg" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-amber">
       <ul>
-        <li>Neuroscientist <strong>Noam Sobel</strong>&#8217;s lab at the <strong>Weizmann Institute of Science</strong> in Israel (first author <strong>Shani Gelstein</strong>) published &#8220;Human Tears Contain a Chemosignal&#8221; (a chemical signal between people) in <em>Science</em>, January 2011.</li>
-        <li>The tears came from women volunteers who watched <strong>sad movies</strong> in a secluded room. The control was plain <strong>saline</strong> (salt water).</li>
-        <li>First surprise: men <strong>could not tell</strong> tears from saline by smell. Then, in double-blind sessions, men sniffed a pad of tears or of saline placed under the nose.</li>
-        <li>After sniffing tears, men rated women&#8217;s faces as less sexually attractive and had lower <strong>testosterone</strong> (a male sex hormone) &mdash; yet their ratings of sadness and empathy did not change.</li>
+        <li>Test nerves are real: when you feel stressed, your body releases adrenaline, which can speed up your <strong>heart rate</strong>.</li>
+        <li>For <strong>10 students</strong>, pulse (beats per minute) was recorded twice: once <strong>during a quiz</strong> and once <strong>during a regular lecture</strong>.</li>
+        <li>Pulse varies a lot from person to person (one student sat in the low 50s, another near 90), so comparing each student <strong>to themselves</strong> removes that noise.</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> each man is measured under <strong>both</strong> conditions, so we compare every man to himself. That is exactly what makes the data <strong>paired</strong>.</div>
-      <div class="source">Sources: Gelstein et al., <em>Science</em> 331 (2011); Weizmann Institute press release via ScienceDaily, Jan 2011.</div>
+      <div class="why"><b>Why it matters:</b> each student is measured under <strong>both</strong> conditions, so we compare every student to themselves. That is exactly what makes the data <strong>paired</strong>.</div>
+      <div class="source">Data: Lock5 <em>QuizPulse10</em> dataset (from our textbook).</div>
     </div>
   </div>
 </div>
 
 <div class="slide">
-  <h2>Pheromones in Tears Setup</h2>
-  <p class="subtitle">Pheromones are chemical signals between people, like the tears&rsquo; chemosignal. Each of 50 men was tested twice: once with real female tears and once with a salt solution. That makes this paired data.</p>
+  <h2>Quiz Pulse Setup</h2>
+  <p class="subtitle">Each of 10 students had their pulse recorded twice: during a quiz and during a lecture. That makes this paired data. Work with the differences, \(d\) = quiz &minus; lecture.</p>
+  <div class="card table-card tight" style="flex: none; padding: 10px 18px; margin-bottom: 12px;">
+    <table style="margin-top: 0;">
+      <tr><th>Student</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+      <tr><td>Quiz</td><td>75</td><td>52</td><td>52</td><td>80</td><td>56</td><td>90</td><td>76</td><td>71</td><td>70</td><td>66</td></tr>
+      <tr><td>Lecture</td><td>73</td><td>53</td><td>47</td><td>88</td><td>55</td><td>70</td><td>61</td><td>75</td><td>61</td><td>78</td></tr>
+      <tr><td><strong>\(d\)</strong></td><td>2</td><td>&minus;1</td><td>5</td><td>&minus;8</td><td>1</td><td>20</td><td>15</td><td>&minus;4</td><td>9</td><td>&minus;12</td></tr>
+    </table>
+  </div>
   <div class="grid-2">
     <div class="card card-accent">
       <h3>Summary of Differences</h3>
       <ul>
-        <li>Define \(d=\) testosterone with tears minus testosterone with no tears.</li>
-        <li>Sample mean of differences: \(\bar{x}_d=-21.7\) pg/ml (picograms per milliliter, a tiny amount)</li>
-        <li>Sample SD of differences: \(s_d=46.5\)</li>
-        <li>Number of pairs: \(n_d=50\)</li>
+        <li>Sample mean of differences: \(\bar{x}_d=2.7\) beats per minute</li>
+        <li>Sample SD of differences: \(s_d=9.93\)</li>
+        <li>Number of pairs: \(n_d=10\)</li>
       </ul>
     </div>
     <div class="card card-green">
       <h3>Question</h3>
       <ul>
-        <li>Do female tears lower male testosterone levels?</li>
+        <li>Is pulse higher, on average, during a quiz than during a lecture?</li>
         <li>Let \(\mu_d\) = the mean difference for the whole population.</li>
-        <li>Because \(d\) = tears minus no tears, lower testosterone with tears corresponds to \(\mu_d<0\).</li>
+        <li>Because \(d\) = quiz minus lecture, a higher pulse during quizzes corresponds to \(\mu_d&gt;0\).</li>
       </ul>
     </div>
   </div>
 </div>
 
 <div class="slide">
-  <h2>Pheromones in Tears Hypothesis Test</h2>
+  <h2>Quiz Pulse Hypothesis Test</h2>
   <p class="subtitle">Use a one-sample t test on the differences.</p>
   <div class="grid-2">
     <div class="card card-accent">
       <div class="tag tag-blue">Step 1</div>
       <div class="formula-box">
         \[
-          H_0:\mu_d=0 \qquad H_a:\mu_d<0
+          H_0:\mu_d=0 \qquad H_a:\mu_d&gt;0
         \]
       </div>
       <div class="tag tag-purple">Step 2</div>
       <div class="formula-box">
         \[
-          SE=\frac{46.5}{\sqrt{50}}\approx 6.58
+          SE=\frac{9.93}{\sqrt{10}}\approx 3.14
         \]
       </div>
-      <div class="step-note">With \(n_d=50\), the sample size is large enough for t procedures.</div>
+      <div class="step-note">With only \(n_d=10\), we need the differences to be roughly normal. A dotplot of the 10 differences is fairly symmetric with no extreme outliers, so t procedures are reasonable.</div>
     </div>
     <div class="card card-green">
       <div class="tag tag-green">Step 3</div>
       <div class="formula-box">
         \[
-          t=\frac{-21.7-0}{6.58}\approx -3.30
+          t=\frac{2.7-0}{3.14}\approx 0.86
         \]
       </div>
       <div class="tag tag-amber">Step 4</div>
       <div class="formula-box">
         \[
-          df=50-1=49,\qquad \text{p-value}\approx 0.0009
+          df=10-1=9,\qquad \text{p-value}\approx 0.21
         \]
       </div>
       <div class="callout">
-        <strong>Conclusion:</strong> There is very strong evidence that exposure to female tears lowers male testosterone levels on average.
+        <strong>Conclusion:</strong> \(0.21 &gt; 0.05\), so we do not reject \(H_0\). There is not enough evidence that mean pulse is higher during a quiz than during a lecture. (That does <em>not</em> prove quizzes have no effect: with only 10 students, a small effect would be hard to detect.)
       </div>
     </div>
   </div>
 </div>
 
 <div class="slide">
-  <h2>Pheromones in Tears Confidence Interval</h2>
+  <h2>Quiz Pulse Confidence Interval</h2>
   <p class="subtitle">The same paired differences can also be used to estimate the average effect size (how big the change is).</p>
   <div class="grid-2">
     <div class="card card-accent">
       <div class="tag tag-blue">Step 1</div>
       <div class="formula-box">
         \[
-          df=49,\qquad t^*\approx 2.01 \text{ for a } 95\% \text{ CI}
+          df=9,\qquad t^*\approx 2.262 \text{ for a } 95\% \text{ CI}
         \]
       </div>
       <div class="tag tag-purple">Step 2</div>
       <div class="formula-box">
         \[
-          SE=\frac{46.5}{\sqrt{50}}\approx 6.58
+          SE=\frac{9.93}{\sqrt{10}}\approx 3.14
         \]
       </div>
       <div class="tag tag-green">Step 3</div>
       <div class="formula-box">
         \[
-          ME=2.01(6.58)\approx 13.22
+          ME=2.262(3.14)\approx 7.10
         \]
       </div>
     </div>
@@ -475,11 +481,11 @@
       <div class="tag tag-amber">Step 4</div>
       <div class="formula-box">
         \[
-          -21.7 \pm 13.22 = (-34.92,\ -8.48)
+          2.7 \pm 7.10 = (-4.40,\ 9.80)
         \]
       </div>
       <div class="callout">
-        <strong>Interpretation:</strong> We are \(95\%\) confident that female tears lower testosterone by about \(8.5\) to \(34.9\) pg/ml on average.
+        <strong>Interpretation:</strong> We are \(95\%\) confident that, on average, pulse during a quiz is somewhere between \(4.4\) beats per minute <em>lower</em> and \(9.8\) beats per minute <em>higher</em> than during a lecture. The interval contains \(0\), which matches the test: &ldquo;no difference&rdquo; is still plausible.
       </div>
     </div>
   </div>

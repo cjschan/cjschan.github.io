@@ -18,7 +18,7 @@ Every photo here is public domain or Creative Commons, downloaded from Wikimedia
 | original_xbox_console.jpg | Evan-Amos | Public domain | https://commons.wikimedia.org/wiki/File:Xbox-console.jpg |
 | anopheles_stephensi.jpg | Jim Gathany | Public domain | https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg |
 | reed_warbler_feeding_cuckoo.jpg | Per Harald Olsen | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Reed_warbler_cuckoo.jpg |
-| dried_tear_micrograph.jpg | Nicola Swietkowiak Allismicro Microla | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Allismicro_crystalized_sad_tear_drop_2.jpeg |
+| radial_pulse.jpg | U.S. Air Force Staff Sgt. Jeanette Copeland | Public domain | https://commons.wikimedia.org/wiki/File:Radial_pulse.jpg |
 | bottlenose_dolphin_wake.jpg | NASA | Public domain | https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01.jpg |
 | king_penguin_crozet.jpg | Antoine Lamielle | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2020-11_Crozet_Islands_-_King_Penguin_11.jpg |
 | lady_justice_old_bailey.jpg | Philip Halling | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Lady_Justice,_the_Old_Bailey_-_geograph.org.uk_-_7017758.jpg |
