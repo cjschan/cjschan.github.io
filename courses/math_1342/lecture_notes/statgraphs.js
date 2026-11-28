@@ -497,7 +497,8 @@ const StatGraphs = (() => {
       xmlns: SVG, viewBox: `0 0 ${W} ${H}`, width: W, height: H,
       style: 'background:#0f172a; border-radius:8px; max-width:100%; display:block;',
     });
-    const total = values.reduce((a, b) => a + b, 0);
+    // opts.total: treat values as parts of this total (e.g., 100 for rounded percents that sum to 99).
+    const total = opts.total || values.reduce((a, b) => a + b, 0);
     const palette = [COLORS.primary, COLORS.amber, COLORS.green, COLORS.purple, COLORS.rose];
     const showLegend = opts.legend !== false;
     const r = opts.radius || Math.min(H * 0.42, W * (showLegend ? 0.2 : 0.42));

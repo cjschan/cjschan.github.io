@@ -8,7 +8,7 @@
   window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-<script src="statgraphs.js?v=4"></script>
+<script src="statgraphs.js?v=5"></script>
 <link rel="stylesheet" href="story.css?v=1">
 <style>
   :root { --bg: #0f172a; --surface: #1e293b; --accent: #38bdf8; --accent2: #818cf8; --accent3: #a78bfa; --green: #34d399; --amber: #fbbf24; --rose: #fb7185; --text: #f1f5f9; --muted: #cbd5e1; --border: #475569; }
@@ -243,7 +243,7 @@
     StatGraphs.pieChart('#chart-cell-pie',
       ['Yes, used it', 'No', "Haven't heard of ChatGPT"],
       [26, 52, 21],
-      { width: 470, height: 240 });
+      { width: 470, height: 240, total: 100 });
   </script>
 </div>
 
