@@ -13,7 +13,7 @@ Every photo here is public domain or Creative Commons, downloaded from Wikimedia
 | nightingale_coxcomb.jpg | Florence Nightingale | Public domain | https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg |
 | fisher_1913.jpg | Unknown photographer | Public domain | https://commons.wikimedia.org/wiki/File:Youngronaldfisher2.JPG |
 | smiling_teen.jpg | ProperAndPolite | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Happy_Young_Smiling_Teenage_Boy.jpg |
-| gribble_limnoria.jpg | Auguste Le Roux | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Limnoria_4_punctata.jpg |
+| student_asleep_desk.jpg | D. Sharon Pruitt (Pink Sherbet Photography) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Free_College_Pathology_Student_Sleeping_Creative_Commons_(6961676525).jpg |
 | wunderlich_portrait.jpg | Wilhelm Höffert (1832–1901) | Public domain | https://commons.wikimedia.org/wiki/File:Carl_August_Wunderlich_-_Foto.jpg |
 | original_xbox_console.jpg | Evan-Amos | Public domain | https://commons.wikimedia.org/wiki/File:Xbox-console.jpg |
 | anopheles_stephensi.jpg | Jim Gathany | Public domain | https://commons.wikimedia.org/wiki/File:Anopheles_stephensi.jpeg |

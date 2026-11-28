@@ -459,22 +459,22 @@
 
 <div class="slide">
   <span class="timing">~2 min</span>
-  <span class="tag tag-amber story-tag">Meet the Critter</span>
-  <h2>The Gribble: A Tiny Crustacean That Eats Piers</h2>
+  <span class="tag tag-amber story-tag">Meet the Data</span>
+  <h2>Do College Students Really Get 8 Hours?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/gribble_limnoria.jpg" alt="Microscope photo of two pale yellow gribbles, Limnoria quadripunctata, seen from below with their many legs" style="object-position:center 35%;">
-      <span class="credit">Photo: Auguste Le Roux, CC BY 3.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Limnoria_4_punctata.jpg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/student_asleep_desk.jpg" alt="A student in a blue hoodie and a gray hat asleep face-down on a textbook at a classroom desk, phone beside them">
+      <span class="credit">Photo: D. Sharon Pruitt (Pink Sherbet Photography), CC BY 2.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Free_College_Pathology_Student_Sleeping_Creative_Commons_(6961676525).jpg" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-green">
       <ul>
-        <li>Gribbles (genus <em>Limnoria</em>) are marine <strong>isopods</strong> (small, flat-bodied crustaceans), cousins of the pill bug. Most are only <strong>1&ndash;4 mm long</strong>.</li>
-        <li>They tunnel into wood and eat it. After shipworms (wood-boring clams), they are the second-worst destroyers of wooden <strong>piers and jetties</strong>.</li>
-        <li>Unusual trick: a gribble digests wood with <strong>its own enzymes</strong> (proteins that break down food) in a nearly sterile gut. Termites, by contrast, rely on microbes in their guts.</li>
-        <li>Scientists at the <strong>University of York</strong> study those enzymes as a way to turn wood and straw into <strong>biofuel</strong>.</li>
+        <li>Sleep experts recommend <strong>7&ndash;9 hours a night</strong> for young adults. Most of us have heard &ldquo;get your 8 hours.&rdquo;</li>
+        <li>Psychologists at <strong>St. Lawrence University</strong> (New York) had <strong>253 college students</strong> keep a <strong>sleep diary for two weeks</strong>: when they went to bed, when they got up, and how they felt.</li>
+        <li>From the diaries, each student&rsquo;s average sleep on <strong>weeknights</strong> (school nights) was recorded.</li>
+        <li>Shortest weeknight average: <strong>3 hours</strong>. Longest: almost <strong>11</strong>.</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> the next slides estimate the mean length of gribbles from a sample of 50.</div>
-      <div class="source">Sources: &ldquo;Gribble,&rdquo; Wikipedia; University of York, Centre for Novel Agricultural Products; Kern et al., <em>PNAS</em> (Proceedings of the National Academy of Sciences), 2013. Photo: <em>Limnoria quadripunctata</em>, male and female.</div>
+      <div class="why"><b>Why it matters:</b> the next slides estimate the mean weeknight sleep of college students like these. Is 8 hours a plausible average? (We&rsquo;ll meet this study again in Section 9.1.)</div>
+      <div class="source">Source: Onyper, Thacher, Gilbert &amp; Gradess, &ldquo;Class Start Times, Sleep, and Academic Performance in College,&rdquo; <em>Chronobiology International</em> 29(3), 2012. Data: Lock5 <em>SleepStudy</em> dataset.</div>
     </div>
   </div>
 </div>
@@ -496,12 +496,12 @@
       </ul>
     </div>
     <div class="card card-green">
-      <h3>Gribbles Example Setup</h3>
+      <h3>Sleep Example Setup</h3>
       <ul>
-        <li>Sample size: \(n=50\)</li>
-        <li>Sample mean: \(\bar{x}=3.1\) mm</li>
-        <li>Sample standard deviation: \(s=0.72\) mm</li>
-        <li>Goal: a \(90\%\) confidence interval for the average gribble length</li>
+        <li>Sample size: \(n=253\) students</li>
+        <li>Sample mean: \(\bar{x}=7.87\) hours of weeknight sleep</li>
+        <li>Sample standard deviation: \(s=1.17\) hours</li>
+        <li>Goal: a \(90\%\) confidence interval for the mean weeknight sleep of college students</li>
       </ul>
     </div>
   </div>
@@ -509,21 +509,21 @@
 
 <div class="slide">
   <h2>Confidence Interval Example</h2>
-  <p class="subtitle">A sample of \(50\) gribbles has average length \(3.1\) mm with standard deviation \(0.72\) mm.</p>
+  <p class="subtitle">A sample of \(253\) college students averaged \(7.87\) hours of sleep on weeknights, with standard deviation \(1.17\) hours.</p>
   <div class="grid-2">
     <div class="card card-accent">
       <div class="tag tag-blue">Step 1</div>
       <div class="step-note">Find the degrees of freedom and \(t^*\) for a \(90\%\) confidence interval.</div>
       <div class="formula-box">
         \[
-          df=50-1=49,\qquad t^* \approx 1.677
+          df=253-1=252,\qquad t^* \approx 1.651
         \]
       </div>
       <div class="tag tag-purple">Step 2</div>
       <div class="step-note">Compute the standard error.</div>
       <div class="formula-box">
         \[
-          SE=\frac{0.72}{\sqrt{50}} \approx 0.102
+          SE=\frac{1.17}{\sqrt{253}} \approx 0.074
         \]
       </div>
     </div>
@@ -532,18 +532,18 @@
       <div class="step-note">Compute the margin of error.</div>
       <div class="formula-box">
         \[
-          ME=1.677(0.102)\approx 0.171
+          ME=1.651(0.074)\approx 0.122
         \]
       </div>
       <div class="tag tag-amber">Step 4</div>
       <div class="step-note">Build the interval around the sample mean.</div>
       <div class="formula-box">
         \[
-          3.1 \pm 0.171=(2.929,\ 3.271)
+          7.87 \pm 0.122=(7.748,\ 7.992)
         \]
       </div>
       <div class="callout">
-        <strong>Interpretation:</strong> We are \(90\%\) confident that the average length of gribbles is between \(2.929\) mm and \(3.271\) mm.
+        <strong>Interpretation:</strong> We are \(90\%\) confident that the mean weeknight sleep of college students like these is between \(7.75\) and \(7.99\) hours. Since \(8\) is <em>not</em> in the interval, &ldquo;8 hours on a school night&rdquo; is not a plausible average for them.
       </div>
     </div>
   </div>
