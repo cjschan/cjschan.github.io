@@ -131,30 +131,32 @@
 </div>
 
 <div class="slide">
-  <h2>Example 1: Smokers by Region of the Country</h2>
-  <p class="subtitle">The side-by-side boxplot shows the percent of adult residents who smoke in each state, categorized by region of the country (Midwest, Northeast, South, or West).</p>
+  <h2>Example 1: Rent by Region of the Country</h2>
+  <p class="subtitle">The side-by-side boxplot shows the median monthly rent in each state (plus D.C.) in 2024, categorized by region of the country (Midwest, Northeast, South, or West). Texas is in the South.</p>
   <div class="grid-2">
     <div class="chart-box">
-      <div id="chart-2-4-smokers"></div>
+      <div id="chart-2-4-rent"></div>
     </div>
     <div class="card card-green">
       <h3>Questions and Solutions</h3>
       <ul class="small">
-        <li>(a) In general, which region seems to have the highest percent of smokers?<br><span class="green"><strong>South:</strong></span> its median (20.2%) is the highest, and its whole box sits farthest right.</li>
-        <li>(b) In which region is the state with the lowest percent of smokers?<br><span class="green"><strong>West:</strong></span> its minimum, 9.0%, is the lowest value of any state.</li>
-        <li>(c) Which region has the least variability?<br><span class="green"><strong>Northeast:</strong></span> the smallest IQR (17.0 &minus; 13.7 = 3.3) and the smallest range (18.7 &minus; 13.0 = 5.7).</li>
-        <li>(d) Do any of the regions have any outliers? If so, which ones?<br><span class="green"><strong>No.</strong></span> No points are plotted beyond the whiskers. For example, the West's lower fence is \(13.2 - 1.5(4.4) = 6.6\), and its minimum, 9.0, is above it.</li>
+        <li>(a) In general, which region seems to have the highest rents?<br><span class="green"><strong>West:</strong></span> its median ($1,597) is the highest, and its box sits farthest right (the Northeast, at $1,550, is close behind).</li>
+        <li>(b) In which region is the state with the lowest rent?<br><span class="green"><strong>South:</strong></span> West Virginia, at $883, is the lowest value of any state.</li>
+        <li>(c) Which region has the least variability?<br><span class="green"><strong>Midwest:</strong></span> the smallest IQR ($1,155 &minus; $1,033 = $122) and the smallest range ($1,322 &minus; $980 = $342).</li>
+        <li>(d) Do any of the regions have any outliers?<br><span class="green"><strong>No.</strong></span> No points are plotted beyond the whiskers. For example, the Midwest's upper fence is \(1155 + 1.5(122) = 1338\), and its maximum, $1,322, is just below it.</li>
+        <li>(e) Texas's median rent is $1,475. Where does it fall within the South?<br><span class="green"><strong>Upper half:</strong></span> above the South's median ($1,284) but below its Q3 ($1,588).</li>
       </ul>
+      <p class="source">Data: U.S. Census Bureau, American Community Survey 2024 1-year estimates, table B25064 (median gross rent: rent plus utilities). Regions are the Census Bureau's.</p>
     </div>
   </div>
   <script>
     (function () {
-      const midwest   = [14.7, 15.8, 18.3, 21.0, 24.6];
-      const northeast = [13.0, 13.7, 15.0, 17.0, 18.7];
-      const south     = [16.8, 17.3, 20.2, 22.5, 26.1];
-      const west      = [ 9.0, 13.2, 15.7, 17.6, 21.0];
-      StatGraphs.boxplots('#chart-2-4-smokers', [midwest, northeast, south, west], ['Midwest', 'Northeast', 'South', 'West'],
-        { width: 560, height: 320, padBottom: 48, min: 8, max: 28, xLabel: 'percent of adults who smoke' });
+      const midwest   = [980, 981, 999, 1067, 1079, 1090, 1102, 1104, 1142, 1168, 1291, 1322];
+      const northeast = [1210, 1252, 1319, 1418, 1550, 1558, 1634, 1800, 1848];
+      const south     = [883, 982, 990, 998, 1044, 1064, 1077, 1272, 1284, 1338, 1475, 1506, 1530, 1646, 1721, 1812, 1931];
+      const west      = [998, 1117, 1177, 1384, 1444, 1593, 1597, 1672, 1709, 1822, 1824, 1942, 2104];
+      StatGraphs.boxplots('#chart-2-4-rent', [midwest, northeast, south, west], ['Midwest', 'Northeast', 'South', 'West'],
+        { width: 560, height: 320, padBottom: 48, min: 800, max: 2200, quartiles: 'halves', outliers: true, xLabel: 'median monthly rent by state ($)' });
     })();
   </script>
 </div>
