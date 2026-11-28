@@ -488,47 +488,47 @@
 <div class="slide">
   <span class="timing">~2 min</span>
   <span class="tag tag-amber story-tag">Meet the Study</span>
-  <h2>Do Flipper Bands Hurt King Penguins?</h2>
+  <h2>Can Help with the FAFSA Get You to College?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/king_penguin_crozet.jpg" alt="A king penguin swimming at the surface of the sea near Possession Island in the Crozet Archipelago">
-      <span class="credit">Photo: Antoine Lamielle, CC BY-SA 4.0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:2020-11_Crozet_Islands_-_King_Penguin_11.jpg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/hr_block_office.jpg" alt="A one-story H&amp;R Block tax office with a green logo square on the roof gable, seen from across an empty street">
+      <span class="credit">Photo: Mr. Satterly, CC0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:H%26R_Block_in_Gillette,_Wyoming.jpg" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-amber">
       <ul>
-        <li>A French&ndash;Norwegian team led by <strong>Claire Saraux</strong> and <strong>Yvon Le Maho</strong> (CNRS, France&rsquo;s national research agency) studied king penguins on <strong>Possession Island</strong> in the sub-Antarctic Crozet Islands. Published in <em>Nature</em>, January 2011.</li>
-        <li>A penguin&#8217;s feet can&#8217;t hold a band, so for decades scientists have banded the <strong>flipper</strong> instead &mdash; it can be read from a distance without recapturing the bird.</li>
-        <li>The team followed penguins for <strong>10 years</strong>. Each had a tiny electronic chip under the skin, read by antennas buried along the paths to the sea; some <em>also</em> wore a metal flipper band.</li>
-        <li>Banded birds arrived later to breed, raised <strong>fewer chicks</strong>, and survived less often. The likely culprit: the band adds <strong>drag</strong> to the flipper they swim with.</li>
+        <li>The <strong>FAFSA</strong> (Free Application for Federal Student Aid) unlocks Pell Grants and other aid, but many eligible students never finish it. It asks for a lot of tax information.</li>
+        <li>In 2008, economists <strong>Eric Bettinger, Bridget Terry Long, Philip Oreopoulos and Lisa Sanbonmatsu</strong> teamed up with <strong>H&amp;R Block</strong>. Families getting their taxes done were <strong>randomly assigned</strong> to groups.</li>
+        <li>In the treatment group, the tax preparer used the tax return they had just finished to <strong>fill out most of the FAFSA</strong> on the spot and helped submit it. The control group got no FAFSA help.</li>
+        <li>The researchers then checked national records to see who <strong>enrolled in college</strong> that fall.</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> penguins are tracked as indicators of climate change. If the tag itself hurts the bird, the data are biased. Next: how big is the survival gap?</div>
-      <div class="source">Sources: Saraux et al., <em>Nature</em> 469 (2011); ScienceDaily, Jan 2011.</div>
+      <div class="why"><b>Why it matters:</b> if a few minutes of help changes who goes to college, that&rsquo;s a big deal for students like you. Next: how big is the gap?</div>
+      <div class="source">Source: Bettinger, Long, Oreopoulos &amp; Sanbonmatsu, NBER Working Paper 15361 (2009), Tables 2 and 4; published in <em>Quarterly Journal of Economics</em> 127(3), 2012.</div>
     </div>
   </div>
 </div>
 
 <div class="slide">
-  <h2>Penguins Confidence Interval Example</h2>
-  <p class="subtitle">A study compared 10-year survival rates for penguins with a flipper band (plus chip) and with a chip only.</p>
+  <h2>FAFSA Help Confidence Interval Example</h2>
+  <p class="subtitle">College enrollment rates for young adults (ages 17&ndash;30) in the families whose tax preparer filled out their FAFSA, vs. families who got no FAFSA help.</p>
   <div class="grid-2">
     <div class="card card-accent">
       <div class="tag tag-blue">Setup</div>
       <ul class="small">
-        <li>Group 1: flipper band + chip, \(33\) of \(n_1=167\) survived, \(\hat{p}_1=\frac{33}{167}\approx 0.20\)</li>
-        <li>Group 2: chip only, \(68\) of \(n_2=189\) survived, \(\hat{p}_2=\frac{68}{189}\approx 0.36\)</li>
+        <li>Group 1: FAFSA help, \(n_1=390\), enrolled \(\hat{p}_1=0.345\) (34.5%)</li>
+        <li>Group 2: no FAFSA help (control), \(n_2=396\), enrolled \(\hat{p}_2=0.268\) (26.8%)</li>
         <li>We want a \(90\%\) confidence interval for \(p_1-p_2\).</li>
       </ul>
       <div class="tag tag-purple">Step 1</div>
       <div class="formula-box">
         \[
-          \hat{p}_1-\hat{p}_2=0.20-0.36=-0.16
+          \hat{p}_1-\hat{p}_2=0.345-0.268=0.077
         \]
       </div>
       <div class="tag tag-green">Step 2</div>
       <div class="formula-box">
         \[
-          SE \approx \sqrt{\frac{0.20(0.80)}{167}+\frac{0.36(0.64)}{189}}
-          \approx 0.0467
+          SE \approx \sqrt{\frac{0.345(0.655)}{390}+\frac{0.268(0.732)}{396}}
+          \approx 0.0328
         \]
       </div>
     </div>
@@ -536,18 +536,18 @@
       <div class="tag tag-amber">Step 3</div>
       <div class="formula-box">
         \[
-          -0.16 \pm 1.645(0.0467)
-          = -0.16 \pm 0.0768
+          0.077 \pm 1.645(0.0328)
+          = 0.077 \pm 0.0540
         \]
       </div>
       <div class="tag tag-rose">Result</div>
       <div class="formula-box">
         \[
-          (-0.237,\ -0.083)
+          (0.023,\ 0.131)
         \]
       </div>
       <div class="callout">
-        <strong>Interpretation:</strong> We are \(90\%\) confident that the survival rate is between \(8.3\%\) and \(23.7\%\) lower for banded penguins than for penguins with only a chip.
+        <strong>Interpretation:</strong> We are \(90\%\) confident that FAFSA help raises the college enrollment rate by between \(2.3\) and \(13.1\) percentage points.
       </div>
     </div>
   </div>
@@ -587,44 +587,45 @@
 </div>
 
 <div class="slide">
-  <h2>Penguins Hypothesis Test</h2>
-  <p class="subtitle">The same penguin study can be framed as a test of whether flipper bands reduce survival.</p>
+  <h2>FAFSA Help Hypothesis Test</h2>
+  <p class="subtitle">The same study can be framed as a test of whether FAFSA help increases college enrollment.</p>
   <div class="grid-2">
     <div class="card card-accent">
       <div class="tag tag-blue">Step 1</div>
       <div class="formula-box">
         \[
-          H_0:p_1-p_2=0 \qquad H_a:p_1-p_2<0
+          H_0:p_1-p_2=0 \qquad H_a:p_1-p_2&gt;0
         \]
       </div>
-      <div class="step-note">Here, Group 1 is flipper band + chip and Group 2 is chip only.</div>
+      <div class="step-note">Here, Group 1 is FAFSA help and Group 2 is the control group.</div>
       <div class="tag tag-purple">Step 2</div>
       <div class="formula-box">
         \[
-          \hat{p}=\frac{33+68}{167+189}\approx 0.284
+          \hat{p}=\frac{0.345(390)+0.268(396)}{390+396}\approx 0.306
         \]
       </div>
+      <div class="step-note">(\(0.345 \times 390 \approx 135\) and \(0.268 \times 396 \approx 106\) students enrolled.)</div>
       <div class="callout">
-        The left-tail p-value is very small, so there is very strong evidence that flipper bands are detrimental to penguins.
+        The right-tail p-value is about 0.01, so there is strong evidence that FAFSA help increases college enrollment. Because families were randomly assigned, the help <em>caused</em> the increase.
       </div>
     </div>
     <div class="card card-green">
       <div class="tag tag-green">Step 3</div>
       <div class="formula-box">
         \[
-          z \approx \frac{0.198-0.360}{\sqrt{0.284(0.716)\left(\frac{1}{167}+\frac{1}{189}\right)}}
-          \approx -3.39
+          z \approx \frac{0.345-0.268}{\sqrt{0.306(0.694)\left(\frac{1}{390}+\frac{1}{396}\right)}}
+          \approx 2.34
         \]
       </div>
       <div class="tag tag-amber">Step 4</div>
       <div class="formula-box">
         \[
-          \text{p-value}=P(Z<-3.39)\approx 0.00035
+          \text{p-value}=P(Z&gt;2.34)\approx 0.0096
         \]
       </div>
       <ul class="small">
         <li>\(Z\) = a value from the standard normal curve.</li>
-          <li><strong>StatKey:</strong> In <a href="https://www.lock5stat.com/StatKey/" target="_blank" style="color:var(--accent);">lock5stat.com/StatKey</a>, under <strong>Theoretical Distributions</strong>, choose <strong>Normal</strong> (mean 0, SD 1). Check <strong>Left Tail</strong> and change the axis box to <strong>&minus;3.39</strong>. The tail area is about 0.00035.</li>
+          <li><strong>StatKey:</strong> In <a href="https://www.lock5stat.com/StatKey/" target="_blank" style="color:var(--accent);">lock5stat.com/StatKey</a>, under <strong>Theoretical Distributions</strong>, choose <strong>Normal</strong> (mean 0, SD 1). Check <strong>Right Tail</strong> and change the axis box to <strong>2.34</strong>. The tail area is about 0.0096.</li>
       </ul>
     </div>
   </div>
