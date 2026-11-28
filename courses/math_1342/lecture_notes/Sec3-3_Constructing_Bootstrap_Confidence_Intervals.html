@@ -516,50 +516,62 @@
   </div>
 </div>
 
-<!-- Story: the Pew global warming survey -->
+<!-- Story: the Pew social media survey -->
 <div class="slide">
   <span class="timing">~2 min</span>
   <span class="tag tag-amber story-tag">Meet the survey</span>
-  <h2>Pew&rsquo;s October 2010 Climate Poll</h2>
+  <h2>How Many Young Adults Are on TikTok?</h2>
   <div class="story">
     <figure>
-      <img class="photo" src="images/stories/arctic_sea_ice_2023.jpg" alt="NASA satellite view of the Arctic on September 19, 2023, with the shrunken white sea ice well inside a yellow line marking the 1981 to 2010 average minimum">
-      <span class="credit">Image: NASA Scientific Visualization Studio (Trent L. Schindler), Public domain, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Arctic_Sea_Ice_Minimum_2023_(SVS5162_-_arctic_sea_ice_2023_min_2160p60_2820_print).jpg" target="_blank" rel="noopener">source</a>)</span>
+      <img class="photo" src="images/stories/young_people_phones.jpg" alt="Five young adults standing around a small yellow table, each looking down at their own smartphone">
+      <span class="credit">Photo: Tomwsulcer, CC0, via Wikimedia Commons (<a href="https://commons.wikimedia.org/wiki/File:Young_people_texting_on_smartphones_using_thumbs.JPG" target="_blank" rel="noopener">source</a>)</span>
     </figure>
     <div class="card card-accent">
       <ul>
-        <li>The <strong>Pew Research Center</strong> reached <strong>2,251 U.S. adults</strong> on landlines and cell phones, October 13&ndash;18, 2010.</li>
-        <li><strong>59%</strong> said there is solid evidence the earth has been getting warmer: about the same as in 2009 (57%), but way down from <strong>79%</strong> in July 2006.</li>
-        <li>Pew&rsquo;s headline was the partisan gap: <strong>79%</strong> of Democrats said yes, but only <strong>38%</strong> of Republicans.</li>
+        <li>The <strong>Pew Research Center</strong> surveyed <strong>5,022 U.S. adults</strong> by mail and online, February 5 &ndash; June 18, 2025. That included <strong>480 adults ages 18&ndash;29</strong>.</li>
+        <li>Among the 18&ndash;29 group: <strong>95%</strong> use YouTube, <strong>80%</strong> Instagram, <strong>63%</strong> TikTok, and <strong>58%</strong> Snapchat.</li>
+        <li>Among <em>all</em> adults, only <strong>37%</strong> use TikTok. Age makes a huge difference.</li>
       </ul>
-      <div class="why"><b>Why it matters:</b> Pew got one sample and one \(\hat{p} \approx 0.59\). It can&rsquo;t afford to rerun the poll thousands of times, but the bootstrap lets us see how much that number could wobble.</div>
-      <div class="source">Source: Pew Research Center, &ldquo;Wide Partisan Divide over Global Warming,&rdquo; October 27, 2010. Image: Arctic sea ice minimum, 2023.</div>
+      <div class="why"><b>Why it matters:</b> Pew got one sample of 480 young adults and one \(\hat{p} \approx 0.63\) for TikTok. It can&rsquo;t afford to rerun the survey thousands of times, but the bootstrap lets us see how much that number could wobble.</div>
+      <div class="source">Source: Pew Research Center, &ldquo;Americans&rsquo; Social Media Use 2025,&rdquo; November 20, 2025.</div>
     </div>
   </div>
 </div>
 
-<!-- Example: Global Warming (with solution) -->
+<!-- Example: TikTok (with solution) -->
 <div class="slide">
   <span class="tag tag-amber">Example</span>
-  <h2>Example: Global Warming</h2>
-  <p class="subtitle" style="font-size: 17px; max-width: none; margin-bottom: 16px;">What percentage of Americans believe in global warming? A survey on 2,251 randomly selected individuals conducted in October 2010 found that 1,328 answered Yes to the question <em>&ldquo;Is there solid evidence of global warming?&rdquo;</em> A bootstrap distribution for this data is shown. Use the information there to give and interpret a 95% CI for the proportion of Americans who believe there is solid evidence of global warming.</p>
+  <h2>Example: Young Adults on TikTok</h2>
+  <p class="subtitle" style="font-size: 17px; max-width: none; margin-bottom: 16px;">What proportion of U.S. adults ages 18&ndash;29 use TikTok? In Pew&rsquo;s 2025 survey, about 302 of the 480 adults ages 18&ndash;29 (63%) said they use it. A bootstrap distribution for this data is shown. Use it to give and interpret a 95% CI for the proportion of all U.S. 18- to 29-year-olds who use TikTok.</p>
   <div class="grid-2" style="grid-template-columns: 1fr 1fr; min-height: 0;">
     <div class="card" style="padding: 12px; min-height: 0;">
-      <img src="images/global_warming_bootstrap.png" alt="StatKey bootstrap dotplot of 3000 bootstrap proportions, bell-shaped from about 0.55 to 0.62 and centered at 0.590, with standard deviation 0.010. The original sample has count 1328, n = 2251, proportion 0.590; one bootstrap sample has count 1304, proportion 0.579." style="display: block; width: 100%; max-height: 40vh; object-fit: contain; border-radius: 8px; background: #fff;">
-      <p class="step-note" style="margin: 10px 4px 0;"><strong>Note:</strong> the bootstrap distribution is centered at the sample statistic (mean = 0.590 = \(\hat{p}\)), not at the unknown \(p\). We use it only for its spread, the SE.</p>
+      <div id="tiktok-boot"></div>
+      <p class="step-note" style="margin: 10px 4px 0;"><strong>Note:</strong> the bootstrap distribution is centered at the sample statistic (mean \(\approx 0.629 = \hat{p}\)), not at the unknown \(p\). We use it only for its spread, the SE.</p>
     </div>
     <div class="card card-green">
       <h3>Solution</h3>
-      <p class="step-note">Statistic: \(\hat{p} = \dfrac{1328}{2251} \approx 0.590\)</p>
-      <p class="step-note">Bootstrap SE: st. dev. of the 3000 bootstrap proportions \(\approx 0.010\)</p>
+      <p class="step-note">Statistic: \(\hat{p} = \dfrac{302}{480} \approx 0.629\)</p>
+      <p class="step-note">Bootstrap SE: st. dev. of the 3000 bootstrap proportions \(\approx 0.022\)</p>
       <div class="formula-box" style="font-size: 19px; margin-bottom: 12px;">
-        \(95\%\;\text{CI} = 0.590 \pm 2(0.010)\)<br>
-        \(= 0.590 \pm 0.020 = (0.570,\; 0.610)\)
+        \(95\%\;\text{CI} = 0.629 \pm 2(0.022)\)<br>
+        \(= 0.629 \pm 0.044 = (0.585,\; 0.673)\)
       </div>
-      <p style="font-size: 16px; line-height: 1.5;"><strong>Interpret:</strong> &ldquo;We are <strong>95% confident</strong> that the proportion of <strong>all Americans</strong> who believe there is solid evidence of global warming is between <strong>0.570</strong> and <strong>0.610</strong> (57% to 61%).&rdquo;</p>
-      <p class="step-note" style="margin-top: 8px;">The interval is about the population proportion \(p\), not the 2,251 people surveyed.</p>
+      <p style="font-size: 16px; line-height: 1.5;"><strong>Interpret:</strong> &ldquo;We are <strong>95% confident</strong> that the proportion of <strong>all U.S. adults ages 18&ndash;29</strong> who use TikTok is between <strong>0.585</strong> and <strong>0.673</strong> (about 59% to 67%).&rdquo;</p>
+      <p class="step-note" style="margin-top: 8px;">The interval is about the population proportion \(p\), not the 480 people surveyed. (Pew&rsquo;s own margin of error for this age group is a bit wider, &plusmn;5.6 points, because its survey weighting adds extra uncertainty.)</p>
     </div>
   </div>
+  <script>
+  (function () {
+    // 3000 bootstrap proportions (n = 480, p-hat = 302/480), grouped in bins of 4 counts.
+    const centers = [0.5448, 0.5615, 0.5698, 0.5781, 0.5865, 0.5948, 0.6031, 0.6115, 0.6198, 0.6281, 0.6365, 0.6448, 0.6531, 0.6615, 0.6698, 0.6781, 0.6865, 0.6948, 0.7031];
+    const counts  = [1, 8, 14, 43, 69, 145, 216, 331, 420, 425, 443, 332, 268, 151, 73, 41, 12, 5, 3];
+    StatGraphs.samplingDotplot('#tiktok-boot', {
+      centers, counts, samples: 3000, mean: 0.629, stdError: 0.022, statName: 'std. error', decimals: 3,
+      xMin: 0.53, xMax: 0.72, xStep: 0.02, xLabel: 'Bootstrap proportion who use TikTok',
+      width: 560, height: 320,
+    });
+  })();
+  </script>
 </div>
 
 <!-- Slide 8b: Your Turn, interactive bootstrap simulator -->
