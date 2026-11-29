@@ -375,6 +375,18 @@
         <tr><td>Nobel Prize</td><td>6.96</td><td>4.74</td><td>148</td></tr>
         <tr><td>Olympic gold</td><td>11.14</td><td>5.98</td><td>182</td></tr>
       </table>
+      <div id="chart-8-1-award" role="img" aria-label="Side-by-side boxplots of weekly exercise hours. Academy Award: median 6, quartiles 4 and 8.5. Nobel Prize: median 5.5, quartiles 3 and 10. Olympic gold: median 10, quartiles 7 and 14. All three groups are right-skewed with high outliers, and the Olympic group sits clearly higher." style="margin-top:10px;"></div>
+      <script>
+        (function () {
+          // Lock5 StudentSurvey: weekly exercise hours, value: number of students
+          const expand = (counts) => Object.entries(counts).flatMap(([v, n]) => Array(n).fill(+v));
+          const academy = expand({3:6, 4:5, 5:4, 6:4, 7:2, 8:2, 9:1, 10:4, 14:1, 16:1, 20:1});
+          const nobel = expand({0:4, 1:4, 2:11, 3:22, 4:10, 5:23, 6:12, 7:6, 8:12, 9:2, 10:10, 11:2, 12:14, 14:5, 15:5, 17:1, 18:2, 20:2, 27:1});
+          const olympic = expand({1.5:1, 2:6, 3:7, 4:7, 5:16, 6:7, 7:10, 8:11, 9:1, 10:28, 11:1, 12:24, 13:3, 14:15, 15:19, 16:1, 17:1, 18:6, 20:8, 21:2, 24:2, 25:3, 27:1, 30:1, 40:1});
+          StatGraphs.boxplots('#chart-8-1-award', [academy, nobel, olympic], ['Academy', 'Nobel', 'Olympic'],
+            { width: 572, height: 190, min: 0, max: 40, outliers: true, xLabel: 'exercise (hours per week)' });
+        })();
+      </script>
     </div>
     <div class="card card-green">
       <div class="tag tag-blue">Question</div>
