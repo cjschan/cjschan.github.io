@@ -19,7 +19,7 @@ POINTS = {
         ("Problem 2. Ovulating Women and Men's Speech", "3"),
         ("Problem 3. Problems with Bootstrap Distributions, parts (a)–(d)", "4 (1 per part)")], None, True),
     "W10_Determining_Statistical_Significance": (15, [
-        ("Problem 1. Red Wine and Weight Loss, parts (a)–(c)", "3 (1 per part)"),
+        ("Problem 1. All-Nighters and Night Owls, parts (a)–(c)", "3 (1 per part)"),
         ("Problem 2. Multiple Sclerosis and Sunlight", "2"),
         ("Problem 3. Determining Significance, parts (a)–(b)", "4 (2 per part)"),
         ("Problem 4. Making Conclusions, questions 1–2", "2 (1 each)"),
