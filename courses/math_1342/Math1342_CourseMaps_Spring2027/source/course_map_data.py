@@ -245,7 +245,7 @@ ROWS = {
             ("Compare a p-value to the significance level α to decide whether to reject H₀.", [8]),
             ("Write a two-step conclusion in context that avoids saying “accept H₀”.", [8])],
            pack("4.3", slides_suffix=" (includes “What is a p-value?” video)"),
-           [part("Determining Statistical Significance") + " – resveratrol and MS/sunlight p-values: decision at α and conclusion in context; StatKey exercise-hours test (worksheet; answer key opens the next day)",
+           [part("Determining Statistical Significance") + " – all-nighter/night-owl and MS/sunlight p-values: decision at α and conclusion in context; StatKey exercise-hours test (worksheet; answer key opens the next day)",
             "Your Turn: Decide and Conclude"]),
 "4.4": row([("Describe Type I and Type II errors in the context of a study.", [8]),
             ("Relate the significance level α to the probability of a Type I error.", [4, 8]),

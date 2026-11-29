@@ -68,17 +68,18 @@ def w08(d: Doc):
 
 def w10(d: Doc):
     d.directions(["Use a 5% significance level unless a question says otherwise.", STATKEY, UPLOAD])
-    d.problem("Problem 1. Red Wine and Weight Loss",
-              "Resveratrol, an ingredient in red wine and grapes, has been shown to promote weight loss in animals. In one study, a sample of lemurs had various "
-              "measurements taken before and after receiving resveratrol supplements for 4 weeks. For each p-value, give the formal conclusion and a conclusion in context. Use a 5% significance level.")
-    d.step("(a)", "In the test to see if the mean resting metabolic rate is higher after treatment, the p-value is 0.013.",
-           ["0.013 < 0.05, so **reject H₀**.",
-            "There is evidence that the mean resting metabolic rate of lemurs is higher after 4 weeks of resveratrol."], lines=2)
-    d.step("(b)", "In the test to see if the mean body mass is lower after treatment, the p-value is 0.007.",
-           ["0.007 < 0.05, so **reject H₀**.",
-            "There is evidence that the mean body mass of lemurs is lower after 4 weeks of resveratrol."], lines=2)
+    d.problem("Problem 1. All-Nighters and Night Owls",
+              "Psychologists at St. Lawrence University surveyed 253 college students about their sleep habits, moods, and grades. Students said whether they had pulled an "
+              "all-nighter that semester and whether they are a morning person (\"lark\"), a night person (\"owl\"), or neither. They also reported how many classes they missed. "
+              "For each p-value, give the formal conclusion and a conclusion in context. Use a 5% significance level.")
+    d.step("(a)", "In the test to see if students who pulled an all-nighter miss more classes, on average, than students who did not, the p-value is 0.024.",
+           ["0.024 < 0.05, so **reject H₀**.",
+            "There is evidence that students who pull all-nighters miss more classes, on average, than students who do not."], lines=2)
+    d.step("(b)", "In the test to see if night owls miss more classes, on average, than larks, the p-value is 0.001.",
+           ["0.001 < 0.05, so **reject H₀**.",
+            "There is evidence that night owls miss more classes, on average, than larks."], lines=2)
     d.step("(c)", "Which of the two results above are significant at a 1% level?",
-           ["Only **(b)**: 0.007 < 0.01, but 0.013 > 0.01."], lines=1)
+           ["Only **(b)**: 0.001 < 0.01, but 0.024 > 0.01."], lines=1)
 
     d.problem("Problem 2. Multiple Sclerosis and Sunlight",
               "It is believed that sunlight offers some protection against multiple sclerosis (MS), but the reason is unknown. In an experiment, mice were injected with a substance "
