@@ -34,3 +34,4 @@ Every photo here is public domain or Creative Commons, downloaded from Wikimedia
 | disney_oscars_display.jpg | Cullen328 by Jim Heaphy | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Disney_Display_Case.JPG |
 | wilt_chamberlain_portrait.jpg | Wilt_Chamberlain2.jpg: Fred Palumbo, World Telegram staff photographer derivativ | Public domain | https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain3.jpg |
 | nightingale_coxcomb_zoom.jpg | Florence Nightingale | Public domain | https://commons.wikimedia.org/wiki/File:Nightingale-mortality.jpg |
+| treadmills_gym.jpg | U.S. Air Force Staff Sgt. Araceli Alarcon | Public domain | https://commons.wikimedia.org/wiki/File:Treadmills_at_gym.jpg |
