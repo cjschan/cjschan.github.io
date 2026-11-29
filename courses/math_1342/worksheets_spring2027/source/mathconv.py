@@ -172,6 +172,9 @@ def to_tex(text):
     """Return text with its Unicode math spans rewritten as $LaTeX$."""
     if "$" in text.replace("\\$", ""):
         return text                                   # already converted
+    parts = _split_word_formulas(text)
+    if len(parts) > 1:
+        return "".join(("$" + _wf_tex(s) + "$") if wf else (to_tex(s) if s.strip() else s) for wf, s in parts)
     toks = _TOKEN.findall(text)
     out, cur = [], []
 
@@ -256,6 +259,96 @@ def to_tex(text):
             out.append(t)
     flush()
     return "".join(out)
+
+
+# ---- word formulas: "(value − mean) ÷ standard deviation", "count ÷ total" ----
+_STOP = {"the", "a", "an", "is", "are", "and", "to", "use", "using", "compute", "gives", "then", "find", "of",
+         "with", "for", "from", "by", "be", "it", "if", "when", "where", "so", "or", "in", "at", "on", "as"}
+_W = r"[a-z][a-z-]*"
+_WRUN = rf"{_W}(?: (?:of |in |beyond |at or beyond )?{_W}){{0,2}}"
+_SYM = r"(?:P\([^()]*\)|SE|[zt]\*|[A-Za-zμσ][̂̄]?(?:[₀₁₂]|_\{\w+\})?(?![A-Za-ẑ̄])|\d+(?:\.\d+)?)"
+_OPND = rf"(?:\((?:[^()]|\([^()]*\))*\)|{_WRUN}|{_SYM})"
+_OPR = r" [÷×±−+] "
+_LHS = r"(?:predicted y|P\([^()]*\)|p-value|interval|Expected(?: count)?|z or t|[zt]|p̂|F|Mean)"
+_WF = re.compile(rf"(?<![\w(])(?:{_LHS} = )?{_OPND}(?:{_OPR}{_OPND})+")
+_WOPS = {"÷": r"\div", "×": r"\times", "±": r"\pm", "−": "-", "+": "+", "=": "="}
+
+
+def _wf_tex(s):
+    """One word formula -> LaTeX, words kept upright as \\text{…}."""
+    out = []
+    for piece in re.split(r"( [÷×±−+=] |\((?:[^()]|\([^()]*\))*\))", s):
+        if not piece:
+            continue
+        p = piece.strip()
+        if p in _WOPS:
+            out.append(" %s " % _WOPS[p])
+        elif p.startswith("(") and p.endswith(")") and not p.startswith("P("):
+            inner = p[1:-1]
+            if re.fullmatch(r"[a-z][a-z -]*", inner):
+                out.append(r"(\text{%s})" % inner)
+            else:
+                parts = re.split(r" or ", inner)
+                out.append("(" + r" \text{ or } ".join(_wf_tex(x) for x in parts) + ")")
+        elif p == "z or t":
+            out.append(r"z \text{ or } t")
+        elif p == "predicted y":
+            out.append(r"\text{predicted } y")
+        elif p in {"p-value", "interval", "Expected", "Expected count", "Mean"}:
+            out.append(r"\text{%s}" % p)
+        elif re.fullmatch(r"[a-z][a-z -]*[a-z]", p) and p != "p-value":
+            out.append(r"\text{%s}" % p)
+        else:
+            out.append(_mixed_tex(p))
+    return re.sub(r" {2,}", " ", "".join(out)).strip()
+
+
+def _sym_tex(p):
+    m = re.search(r"\$(.*)\$", to_tex(p + " = 1"))
+    return m.group(1).rsplit("=", 1)[0].strip() if m else p
+
+
+def _mixed_tex(p):
+    """'total in A' -> \\text{total in } A"""
+    out = []
+    for i, part in enumerate(re.split(r"((?<![A-Za-z])[a-z]{2,}(?:[ -][a-z]{2,})*(?![A-Za-z]))", p)):
+        if not part.strip():
+            out.append(part.replace(" ", r"\ ") if part and out else "")
+        elif i % 2:
+            out.append(r"\text{%s}" % part)
+        else:
+            lead, core, trail = re.match(r"(\s*)(.*?)(\s*)$", part).groups()
+            out.append((r"\ " if lead else "") + _sym_tex(core) + (r"\ " if trail else ""))
+    return "".join(out)
+
+
+def _word_formula_ok(m, text):
+    s = m.group(0)
+    words = [w for w in re.findall(r"(?<![\\\w])[a-z]{3,}(?![\ŵ̄])", s)]
+    if not words:
+        return False                                  # symbols only: the regular converter handles it
+    outside = re.sub(r"\((?:[^()]|\([^()]*\))*\)", " ", s)
+    if any(w in _STOP - {"of", "in", "at", "or"} for w in re.findall(r"[a-z]+", outside)):
+        return False                                  # prose verb/article inside: not a formula
+    first = re.match(r"[a-z]+", s)
+    if first and first.group(0) in _STOP:
+        return False
+    if any(op in s for op in ("÷", "×", "±")):
+        return True
+    # "−" alone: only as a whole cell or a "Label: a − b." definition
+    before, after = text[:m.start()].replace("**", "").rstrip(), text[m.end():].replace("**", "").strip()
+    return before in ("", ":") or before.endswith(":") and after[:1] in ("", ".", ",")
+
+
+def _split_word_formulas(text):
+    pieces, last = [], 0
+    for m in _WF.finditer(text):
+        if _word_formula_ok(m, text):
+            pieces.append((False, text[last:m.start()]))
+            pieces.append((True, m.group(0)))
+            last = m.end()
+    pieces.append((False, text[last:]))
+    return pieces
 
 
 if __name__ == "__main__":

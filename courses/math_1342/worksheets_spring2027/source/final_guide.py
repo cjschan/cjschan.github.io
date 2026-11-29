@@ -508,7 +508,7 @@ def problems(d: Doc, D: Data):
             f"MSG = SSG ÷ df = {q['ssg']:g} ÷ {q['dfg']} = {q['msg']:g};  MSE = SSE ÷ df = {q['sse']:g} ÷ {q['dfe']} = {q['mse']:g}",
             f"F = MSG ÷ MSE = {q['msg']:g} ÷ {q['mse']:g} = **{q['F']:.2f}**"], lines=L)
     d.step("(c)", "Find the p-value and write a conclusion in context.",
-           [f"p-value = area to the right of F = {q['F']:.2f} in an F distribution with df {q['dfg']} and {q['dfe']}: **{pv(q['p'])}**",
+           [f"p-value = area to the right of F = {q['F']:.2f} in an F distribution with {q['dfg']} and {q['dfe']} degrees of freedom: **{pv(q['p'])}**",
             f"{pv(q['p'])} > 0.05, so **do not reject H₀**. The data do not provide evidence that the mean final score differs among the three teaching methods."], lines=L)
 
 

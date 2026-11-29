@@ -438,8 +438,8 @@ def w15a(d: Doc):
              ["Groups", ("ans", "2"), ("ans", "4.968"), ("ans", "2.484"), ("ans", "0.688")],
              ["Error", ("ans", "27"), ("ans", "97.499"), ("ans", "3.611"), ""],
              ["Total", ("ans", "29"), ("ans", "102.467"), "", ""]], widths=[1.2, 0.8, 1.1, 1.0, 1.0])
-    d.step("Step 7.", "Find the p-value: the area to the right of F in an F-distribution with $\\text{df} = 2$ and 27.",
-           ["p-value = area above 0.688 in an F-distribution with $\\text{df} = 2$ and 27 ≈ **0.51**."])
+    d.step("Step 7.", "Find the p-value: the area to the right of F in an F-distribution with 2 and 27 degrees of freedom.",
+           ["p-value = area above 0.688 in an F-distribution with 2 and 27 degrees of freedom ≈ **0.51**."])
     d.step("Step 8.", "Make a decision at $\\alpha = 0.05$.",
            ["$0.51 > 0.05$, so **do not reject $H_{0}$**."])
     d.step("Step 9.", "Write a conclusion in context.",
