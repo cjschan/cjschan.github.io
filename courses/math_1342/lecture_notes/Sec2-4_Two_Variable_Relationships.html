@@ -50,6 +50,10 @@
   .chart-box { background: #1e293b; border: 1px solid #475569; border-radius: 8px; padding: 14px; }
   .chart-box svg { margin: 0 auto; }
   .chart-caption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 10px; }
+  .col-stack { display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 14px; min-width: 0; }
+  .col-stack .chart-box svg { width: 100%; height: auto; }
+  .col-stack .chart-box { padding: 10px 14px; }
+  .col-stack .chart-caption { margin-top: 6px; }
   .chart-figure { margin: 0; }
   .chart-figure img { display: block; width: 100%; max-width: 560px; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
   .chart-figure figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 10px; }
@@ -78,7 +82,8 @@
 <div class="slide">
   <h2>Two Kinds of Relationships</h2>
   <p class="subtitle">The tools depend on the types of the two variables involved.</p>
-  <div class="grid-2">
+  <div class="grid-2" style="align-content: start;">
+    <div class="col-stack">
     <div class="card card-accent">
       <h3>Quantitative + Categorical</h3>
       <div class="step-note">Does the quantitative variable differ across the groups?</div>
@@ -88,6 +93,12 @@
         <li><strong>Compare:</strong> the difference in means, \(\bar{x}_1 - \bar{x}_2\) (group 1 mean minus group 2 mean).</li>
       </ul>
     </div>
+    <div class="chart-box">
+      <div id="chart-2-4-intro-box" role="img" aria-label="Side-by-side boxplots of commute times in minutes. The Drive box runs from 12 to 18 with median 15.5; the Bus box runs from 22 to 35 with median 28, so it sits farther right and is wider."></div>
+      <div class="chart-caption">Side-by-side boxplots: commute times, drive vs. bus (example data).</div>
+    </div>
+    </div>
+    <div class="col-stack">
     <div class="card card-green">
       <h3>Quantitative + Quantitative</h3>
       <div class="step-note">Do the two variables tend to move together?</div>
@@ -97,7 +108,24 @@
         <li><strong>Summarize:</strong> the correlation, \(r\) (a number from &minus;1 to 1).</li>
       </ul>
     </div>
+    <div class="chart-box">
+      <div id="chart-2-4-intro-scatter" role="img" aria-label="Scatterplot of exam score against hours studied per week for 20 students. The points rise from about 58 points at 1 hour to about 94 points at 14 hours: a strong positive, roughly straight-line relationship."></div>
+      <div class="chart-caption">Scatterplot: hours studied vs. exam score, one dot per student (example data).</div>
+    </div>
+    </div>
   </div>
+  <script>
+    (function () {
+      const drive = [12, 18, 15, 22, 9, 16];
+      const bus   = [25, 31, 18, 40, 28, 22, 35];
+      StatGraphs.boxplots('#chart-2-4-intro-box', [drive, bus], ['Drive', 'Bus'],
+        { width: 520, height: 170, padBottom: 44, min: 0, max: 50, quartiles: 'halves', xLabel: 'commute time (minutes)' });
+      const hours = [1, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 12, 13, 14];
+      const score = [58, 62, 55, 66, 61, 70, 68, 74, 65, 77, 72, 80, 75, 84, 79, 88, 83, 90, 86, 94];
+      StatGraphs.scatter('#chart-2-4-intro-scatter', hours, score,
+        { width: 520, height: 170, padBottom: 44, padLeft: 46, xMin: 0, xMax: 15, yMin: 50, yMax: 100, xLabel: 'hours studied per week', yLabel: 'exam score', dotR: 4, color: '#34d399' });
+    })();
+  </script>
 </div>
 
 <div class="slide">
