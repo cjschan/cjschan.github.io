@@ -220,7 +220,7 @@ def make_figures(D):
     ax.set_xticklabels([f"{t:.2f}" for t in np.arange(0.22, 0.481, 0.02)], fontsize=10)
     ax.set_yticks([])
     ax.spines[["left", "right", "top"]].set_visible(False)
-    ax.set_xlabel("Sample proportion who use coupons (n = 150 per sample)")
+    ax.set_xlabel("Sample proportion who use coupons ($n = 150$ per sample)")
     fig.tight_layout()
     fig.savefig(FIG / "p4_sampling.png")
     plt.close(fig)
@@ -232,7 +232,7 @@ def make_figures(D):
     ax.text(D.rz_obs + 0.1, ax.get_ylim()[1] * 0.85, f"x̄ = {D.rz_obs}", color=RED, fontsize=11)
     ax.set_xlim(64, 76)
     ax.set_xticks(range(64, 77))
-    ax.set_xlabel("Simulated sample mean score (assuming μ = 70)")
+    ax.set_xlabel("Simulated sample mean score (assuming $\\mu = 70$)")
     fig.tight_layout()
     fig.savefig(FIG / "p6_randomization.png")
     plt.close(fig)
@@ -310,7 +310,7 @@ def problems(d: Doc, D: Data):
     lo, hi = ph - 2 * se, ph + 2 * se
     d.problem("Problem 5. Driving to Campus",
               f"In a random sample of students at a college, the proportion who drive to campus is p̂ = {ph}, with a standard error of {se}.")
-    d.step("(a)", "Construct a 95% confidence interval using statistic ± 2 × SE.",
+    d.step("(a)", "Construct a 95% confidence interval using statistic $\\pm 2 \\times \\text{SE}$.",
            f"{ph} ± 2({se}) = {ph} ± {2 * se:.2f}, so **{lo:.2f} to {hi:.2f}**.", lines=L)
     d.step("(b)", "Interpret your interval in context.",
            f"We are 95% sure that the proportion of **all students at this college** who drive to campus is between {lo:.2f} and {hi:.2f}.", lines=L)
@@ -328,7 +328,7 @@ def problems(d: Doc, D: Data):
     d.image(FIG / "p6_randomization.png", 5.8, alt=ALT["final/p6_randomization.png"])
     d.step("(a)", "State the hypotheses and define the parameter.",
            [f"H₀: μ = {D.rz_null}    Hₐ: μ > {D.rz_null}",
-            "μ = the mean placement-test score of **all** students who take the tutoring program."], lines=L)
+            "$\\mu =$ the mean placement-test score of **all** students who take the tutoring program."], lines=L)
     d.step("(b)", f"Why is the randomization distribution centered at {D.rz_null}?",
            f"Because it was simulated **assuming H₀ is true**, so it is centered at the null value μ = {D.rz_null}.", lines=L)
     d.step("(c)", "Use the dotplot to find the p-value.",
@@ -365,7 +365,7 @@ def problems(d: Doc, D: Data):
               f"A random sample of {q['n']} commuters has a mean commute time of {q['xbar']} minutes with a standard deviation of {q['s']} minutes, "
               f"and the data are reasonably symmetric. For 95% confidence with df = {q['df']}, use t* = {q['tstar']:.3f}.")
     d.step("(a)", "Why do we use a t-distribution here instead of the normal distribution?",
-           "We're estimating a **mean** and we only know the **sample** standard deviation s (not σ), so we use t with df = n − 1. "
+           "We're estimating a **mean** and we only know the **sample** standard deviation s (not $\\sigma$), so we use t with $\\text{df} = n - 1$. "
            "The sample is small, but the data are reasonably symmetric, so t is OK.", lines=L)
     d.step("(b)", "Find the standard error.", f"SE = s ÷ √n = {q['s']} ÷ √{q['n']} = **{r3(q['se'])}**", lines=L)
     d.step("(c)", "Find the 95% confidence interval.",
@@ -381,8 +381,8 @@ def problems(d: Doc, D: Data):
               f"and a separate random sample of {q['n2']} people in Program B lost a mean of {q['x2']} pounds (s = {q['s2']}). "
               "Both distributions are reasonably symmetric. Test, at a 5% level, whether Program A leads to a greater mean weight loss.")
     d.step("Step 1.", "Define the parameters and state the hypotheses.",
-           ["μ_{A}, μ_{B} = the mean weight loss of **all** people who would use Program A and Program B.",
-            "H₀: μ_{A} = μ_{B}    Hₐ: μ_{A} > μ_{B}   (right-tailed)"], lines=L)
+           ["$\\mu_{A}$, $\\mu_{B} =$ the mean weight loss of **all** people who would use Program A and Program B.",
+            "$H_{0}: \\mu_{A} = \\mu_{B}$    $H_{a}: \\mu_{A} > \\mu_{B}$   (right-tailed)"], lines=L)
     d.step("Step 2.", "Check the conditions.",
            f"Both samples are at least 30 ({q['n1']} and {q['n2']}), and the distributions are reasonably symmetric, so the t-distribution works.", lines=L)
     d.step("Step 3.", "Find the sample statistic and the standard error.",
@@ -398,18 +398,18 @@ def problems(d: Doc, D: Data):
     q = D.p10
     d.problem("Problem 10. Yoga and Resting Heart Rate",
               f"{q['n']} adults had their resting heart rate (beats per minute) measured before and after a six-week yoga program. "
-              "The table shows each person's rates and the difference d = After − Before. The differences are reasonably symmetric. "
+              "The table shows each person's rates and the difference $d =$ After − Before. The differences are reasonably symmetric. "
               "Test, at a 5% level, whether the program lowers mean resting heart rate.")
     keep_table(d.table([["Person"] + [chr(65 + i) for i in range(q["n"])],
              ["Before"] + [str(v) for v in D.p10_before],
              ["After"] + [str(v) for v in D.p10_after],
-             ["d = After − Before"] + [str(v) for v in D.p10_d]],
+             ["$d = \\text{After} - \\text{Before}$"] + [str(v) for v in D.p10_d]],
             widths=[1.6] + [0.55] * q["n"], font_size=10))
     d.step("Step 1.", "Why is this paired data?",
            "The **same people** were measured twice (before and after), so the two columns are not independent. We analyze the differences.", lines=L)
     d.step("Step 2.", "Define the parameter and state the hypotheses.",
-           ["μ_{d} = the mean change (After − Before) in resting heart rate for **all** adults who do the program.",
-            "H₀: μ_{d} = 0    Hₐ: μ_{d} < 0   (left-tailed: \"lowers\")"], lines=L)
+           ["$\\mu_{d} =$ the mean change (After − Before) in resting heart rate for **all** adults who do the program.",
+            "$H_{0}: \\mu_{d} = 0$    $H_{a}: \\mu_{d} < 0$   (left-tailed: \"lowers\")"], lines=L)
     d.step("Step 3.", "Find the mean and standard deviation of the differences, and the standard error.",
            [f"x̄_{{d}} = **{q['dbar']:.2f}**, s_{{d}} = **{r3(q['sd'])}**, n_{{d}} = {q['n']}",
             f"SE = s_{{d}} ÷ √n_{{d}} = {r3(q['sd'])} ÷ √{q['n']} = **{r3(q['se'])}**"], lines=L)
@@ -452,8 +452,8 @@ def problems(d: Doc, D: Data):
              ["Total"] + [str(v) for v in cols_n] + [str(o.sum())]],
             widths=[1.4, 1.1, 1.1, 1.1, 0.9]))
     d.step("Step 1.", "State the hypotheses.",
-           ["H₀: Preferred study time and grade level are **not associated**.",
-            "Hₐ: Preferred study time and grade level **are associated**."], lines=L)
+           ["$H_{0}$: Preferred study time and grade level are **not associated**.",
+            "$H_{a}$: Preferred study time and grade level **are associated**."], lines=L)
     e = q["exp"]
     d.step("Step 2.", "Find the expected counts. Are they all at least 5?",
            [f"Expected = (row total × column total) ÷ grand total, e.g. First-year/Morning = {rows_n[0]} × {cols_n[0]} ÷ {o.sum()} = {e[0, 0]:.1f}.",
@@ -461,7 +461,7 @@ def problems(d: Doc, D: Data):
             "**All are at least 5**, so the chi-square test is appropriate."], lines=L)
     c = q["contrib"]
     d.step("Step 3.", "Find the chi-square statistic and the degrees of freedom.",
-           ["χ² = Σ (observed − expected)² ÷ expected",
+           ["$\\chi^{2} = \\sum \\dfrac{(\\text{observed} - \\text{expected})^{2}}{\\text{expected}}$",
             "Contributions: " + ", ".join(f"{v:.3f}" for v in c.flatten()),
             f"χ² = **{q['chi2']:.2f}**, df = (2 − 1)(3 − 1) = **{q['df']}**"], lines=L)
     d.step("Step 4.", "Find the p-value, make a decision, and write a conclusion in context.",
@@ -477,8 +477,8 @@ def problems(d: Doc, D: Data):
               f"price (in thousands of dollars). The regression output gives a slope of {q['b1']} (thousand dollars per hundred square feet) "
               f"with a standard error of {q['se']}.")
     d.step("(a)", "State the hypotheses for testing whether size is an effective predictor of price.",
-           ["H₀: β₁ = 0  (size is not a useful predictor)    Hₐ: β₁ ≠ 0",
-            "β₁ = the slope of the population regression line for all homes in this market."], lines=L)
+           ["$H_{0}: \\beta_{1} = 0$  (size is not a useful predictor)    $H_{a}: \\beta_{1} \\ne 0$",
+            "$\\beta_{1} =$ the slope of the population regression line for all homes in this market."], lines=L)
     d.step("(b)", "Find the test statistic and the p-value.",
            [f"t = (b₁ − 0) ÷ SE = {q['b1']} ÷ {q['se']} = **{r2(q['t'])}**",
             f"df = n − 2 = {q['df']}. Two-tailed p-value = **{pv(q['p'])}**"], lines=L)
@@ -500,8 +500,8 @@ def problems(d: Doc, D: Data):
              ["Total", ("ans", q["dft"]), ("ans", f"{q['sst']:g}"), "", ""]],
             widths=[1.2, 0.9, 1.1, 1.1, 1.0]))
     d.step("(a)", "State the hypotheses.",
-           ["H₀: μ₁ = μ₂ = μ₃  (all three methods have the same mean final score)",
-            "Hₐ: at least one method's mean is different."], lines=L)
+           ["$H_{0}: \\mu_{1} = \\mu_{2} = \\mu_{3}$  (all three methods have the same mean final score)",
+            "$H_{a}$: at least one method's mean is different."], lines=L)
     d.step("(b)", "Fill in the missing entries in the table.",
            [f"df Groups = k − 1 = {q['dfg']};  df Error = n − k = {q['dfe']};  df Total = n − 1 = {q['dft']}",
             f"SS Total = {q['ssg']:g} + {q['sse']:g} = {q['sst']:g}",
@@ -529,37 +529,37 @@ def review(d: Doc):
                "**Explanatory** variable: the one you think affects the other. **Response**: the one being affected."])
     d.subheading("Boxplots and shape")
     d.bullets(["The box runs from Q1 to Q3, with the median inside. Whiskers go to the min and max (or to the last non-outlier).",
-               "Range = max − min.  IQR = Q3 − Q1.  Outlier fences: Q1 − 1.5·IQR and Q3 + 1.5·IQR.",
+               "Range $= \\max - \\min$.  $\\text{IQR} = Q_{3} - Q_{1}$.  Outlier fences: $Q_{1} - 1.5 \\cdot \\text{IQR}$ and $Q_{3} + 1.5 \\cdot \\text{IQR}$.",
                "The longer whisker (and the side farther from the median) points to the skew: long left side means skewed left."])
     d.callout("The skew is named for the long tail, not for where most of the data are. Most data on the right with a long left tail is skewed LEFT.", label="Watch out:")
     d.subheading("Regression")
-    d.bullets(["Predicted y = intercept + slope · x. Plug in x to predict.",
+    d.bullets(["$\\hat{y} = \\text{intercept} + \\text{slope} \\cdot x$. Plug in $x$ to predict.",
                "**Residual** = actual − predicted. Positive means the point is above the line.",
                "**Slope**: for each 1-unit increase in x, the predicted y changes by the slope (in y's units).",
-               "**Intercept**: predicted y when x = 0. It may not make sense if x = 0 is outside the data."])
+               "**Intercept**: predicted y when $x = 0$. It may not make sense if $x = 0$ is outside the data."])
     d.para("**Be able to:** read a boxplot, name the cases and variable types, predict with a line, find a residual, and interpret slope and intercept in context.")
 
     d.section("Part 2. Sampling Distributions and Confidence Intervals (Chapter 3)")
     d.bullets(["A **sampling distribution** shows the statistic from many samples of the same size. One dot = one sample's statistic.",
                "It is centered at the **population parameter**. Its standard deviation is the **standard error (SE)**.",
                "About 95% of dots fall within 2 SE of the center, so the middle 95% of the dots spans about 4 SE.",
-               "95% confidence interval: **statistic ± 2·SE**. Values inside are plausible; values outside are not.",
+               "95% confidence interval: **statistic $\\pm 2\\cdot \\text{SE}$**. Values inside are plausible; values outside are not.",
                "Higher confidence (99%) gives a wider interval; a bigger sample gives a narrower one."])
     d.callout("A 95% interval is about the population parameter, not about individuals. \"95% of students drive\" is a wrong interpretation.", label="Watch out:")
     d.para("**Interpretation template:** \"We are 95% sure that the [parameter in context] is between [lower] and [upper].\"")
 
     d.section("Part 3. Hypothesis Tests (Chapter 4)")
-    d.bullets(["**H₀** is the no-effect claim with \"=\". **Hₐ** is what you want evidence for: >, <, or ≠ from the wording.",
-               "A **randomization distribution** is simulated assuming H₀ is true, so it's centered at the null value.",
-               "**p-value** = proportion of simulated statistics at or beyond the sample statistic, in the direction of Hₐ. Double it for a two-tailed test.",
-               "Decision: if p-value < α, reject H₀ (\"there is evidence that…\"). Otherwise do not reject H₀ (\"the data do not provide evidence that…\")."])
-    d.callout("Never say \"accept H₀\". Not rejecting H₀ means the evidence isn't strong enough, not that H₀ is true.", label="Watch out:")
+    d.bullets(["**$H_{0}$** is the no-effect claim with \"=\". **$H_{a}$** is what you want evidence for: >, <, or ≠ from the wording.",
+               "A **randomization distribution** is simulated assuming $H_{0}$ is true, so it's centered at the null value.",
+               "**p-value** = proportion of simulated statistics at or beyond the sample statistic, in the direction of $H_{a}$. Double it for a two-tailed test.",
+               "Decision: if $\\text{p-value} < \\alpha$, reject $H_{0}$ (\"there is evidence that…\"). Otherwise do not reject $H_{0}$ (\"the data do not provide evidence that…\")."])
+    d.callout("Never say \"accept $H_{0}$\". Not rejecting $H_{0}$ means the evidence isn't strong enough, not that $H_{0}$ is true.", label="Watch out:")
 
     d.section("Part 4. Inference with Formulas (Chapters 5–6)")
-    d.bullets(["Every test: **z or t = (statistic − null value) ÷ SE**. Every interval: **statistic ± (z* or t*) × SE**.",
-               "Proportions use the normal (z). Check at least 10 successes and 10 failures (use p₀ for a test).",
-               "Means use the t-distribution: one mean df = n − 1; two means df = smaller n − 1; paired df = n_{d} − 1.",
-               "For a one-proportion **test**, the SE uses the null value p₀. For an **interval**, it uses p̂.",
+    d.bullets(["Every test: $z \\text{ or } t = \\dfrac{\\text{statistic} - \\text{null value}}{\\text{SE}}$. Every interval: $\\text{statistic} \\pm (z^{*} \\text{ or } t^{*}) \\times \\text{SE}$.",
+               "Proportions use the normal (z). Check at least 10 successes and 10 failures (use $p_{0}$ for a test).",
+               "Means use the t-distribution: one mean $\\text{df} = n - 1$; two means $\\text{df} =$ smaller $n - 1$; paired $\\text{df} = n_{d} - 1$.",
+               "For a one-proportion **test**, the SE uses the null value $p_{0}$. For an **interval**, it uses $\\hat{p}$.",
                "**Paired data**: the same subjects measured twice. Subtract to get one list of differences, then do a one-sample t on them."])
     d.callout("Paired vs. two independent samples is the most common Chapter 6 mistake. Ask: are the same people (or matched pairs) measured twice?", label="Watch out:")
     d.subheading("Choosing the right method")
@@ -570,36 +570,36 @@ def review(d: Doc):
 
     d.section("Part 5. Chi-Square, Regression Inference, and ANOVA (Chapters 7–9)")
     d.subheading("Chi-square test for association")
-    d.bullets(["H₀: the two variables are not associated. Hₐ: they are associated.",
+    d.bullets(["$H_{0}$: the two variables are not associated. $H_{a}$: they are associated.",
                "Expected count = row total × column total ÷ grand total. All expected counts should be at least 5.",
-               "χ² = Σ (observed − expected)² ÷ expected, with df = (rows − 1)(columns − 1). The p-value is the right-tail area."])
+               "$\\chi^{2} = \\sum \\dfrac{(\\text{observed} - \\text{expected})^{2}}{\\text{expected}}$, with $\\text{df} = (\\text{rows} - 1)(\\text{columns} - 1)$. The p-value is the right-tail area."])
     d.subheading("Inference for slope")
-    d.bullets(["H₀: β₁ = 0 (x is not a useful predictor) vs Hₐ: β₁ ≠ 0.",
-               "t = slope ÷ SE of slope, with df = n − 2. Interval: b₁ ± t*·SE.",
+    d.bullets(["$H_{0}: \\beta_{1} = 0$ ($x$ is not a useful predictor) vs $H_{a}: \\beta_{1} \\ne 0$.",
+               "$t = \\dfrac{\\text{slope}}{\\text{SE of slope}}$, with $\\text{df} = n - 2$. Interval: $b_{1} \\pm t^{*}\\cdot \\text{SE}$.",
                "If 0 is outside the interval for the slope, x is an effective predictor."])
     d.subheading("ANOVA for comparing means")
-    d.bullets(["H₀: all group means are equal. Hₐ: at least one mean is different.",
-               "df Groups = k − 1, df Error = n − k. MS = SS ÷ df. F = MSG ÷ MSE.",
+    d.bullets(["$H_{0}$: all group means are equal. $H_{a}$: at least one mean is different.",
+               "df Groups = $k - 1$, df Error = $n - k$. $\\text{MS} = \\text{SS} \\div \\text{df}$. $F = \\text{MSG} \\div \\text{MSE}$.",
                "A large F (small p-value) means the group means differ more than random variation would explain."])
 
     d.section("Formula and Rule Quick Reference")
     d.table([["Situation", "Statistic", "Standard error", "Distribution / df"],
-             ["One proportion: test", "p̂", "√(p₀(1 − p₀)/n)", "Normal (z)"],
-             ["One proportion: interval", "p̂", "√(p̂(1 − p̂)/n)", "Normal (z*)"],
-             ["Difference in proportions", "p̂₁ − p̂₂", "test: pooled p̂;  interval: √(p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂)", "Normal (z)"],
-             ["One mean", "x̄", "s/√n", "t, df = n − 1"],
-             ["Difference in means", "x̄₁ − x̄₂", "√(s₁²/n₁ + s₂²/n₂)", "t, df = smaller n − 1"],
-             ["Paired means", "x̄_{d}", "s_{d}/√n_{d}", "t, df = n_{d} − 1"],
-             ["Slope", "b₁", "from regression output", "t, df = n − 2"],
-             ["Chi-square association", "χ² = Σ(O − E)²/E", "E = row × column ÷ total", "χ², df = (r − 1)(c − 1)"],
-             ["ANOVA", "F = MSG/MSE", "MS = SS/df", "F, df = k − 1 and n − k"]],
+             ["One proportion: test", "$\\hat{p}$", "$\\sqrt{p_{0}(1 - p_{0})/n}$", "Normal (z)"],
+             ["One proportion: interval", "$\\hat{p}$", "$\\sqrt{\\hat{p}(1 - \\hat{p})/n}$", "Normal $(z^{*})$"],
+             ["Difference in proportions", "$\\hat{p}_{1} - \\hat{p}_{2}$", "test: pooled $\\hat{p}$;  interval: $\\sqrt{\\hat{p}_{1}(1 - \\hat{p}_{1})/n_{1} + \\hat{p}_{2}(1 - \\hat{p}_{2})/n_{2}}$", "Normal (z)"],
+             ["One mean", "$\\bar{x}$", "$s/\\sqrt{n}$", "t, $\\text{df} = n - 1$"],
+             ["Difference in means", "$\\bar{x}_{1} - \\bar{x}_{2}$", "$\\sqrt{s_{1}^{2}/n_{1} + s_{2}^{2}/n_{2}}$", "t, $\\text{df} =$ smaller $n - 1$"],
+             ["Paired means", "$\\bar{x}_{d}$", "$s_{d}/\\sqrt{n_{d}}$", "t, $\\text{df} = n_{d} - 1$"],
+             ["Slope", "$b_{1}$", "from regression output", "t, $\\text{df} = n - 2$"],
+             ["Chi-square association", "$\\chi^{2} = \\sum(O - E)^{2}/E$", "$E = \\dfrac{\\text{row} \\times \\text{column}}{\\text{total}}$", "$\\chi^{2}$, $\\text{df} = (r - 1)(c - 1)$"],
+             ["ANOVA", "$F = \\text{MSG} /\\text{MSE}$", "$\\text{MS} = \\text{SS} /\\text{df}$", "F, $\\text{df} = k - 1$ and $n - k$"]],
             widths=[1.75, 1.1, 2.6, 1.55], font_size=9.5)
     d.table([["Rule", "Formula or value"],
-             ["Test statistic", "(statistic − null value) ÷ SE"],
-             ["Confidence interval", "statistic ± (z* or t*) × SE;  quick 95%: statistic ± 2·SE"],
-             ["z* values", "90% → 1.645,  95% → 1.96,  99% → 2.576"],
-             ["Decision", "reject H₀ when p-value < α"],
-             ["Interval ↔ test", "two-tailed test at 5% matches the 95% interval: reject H₀ when the null value is outside it"]],
+             ["Test statistic", "$\\dfrac{\\text{statistic} - \\text{null value}}{\\text{SE}}$"],
+             ["Confidence interval", "$\\text{statistic} \\pm (z^{*} \\text{ or } t^{*}) \\times \\text{SE}$;  quick 95%: $\\text{statistic} \\pm 2 \\cdot \\text{SE}$"],
+             ["$z^{*}$ values", "90% → 1.645,  95% → 1.96,  99% → 2.576"],
+             ["Decision", "reject $H_{0}$ when $\\text{p-value} < \\alpha$"],
+             ["Interval ↔ test", "two-tailed test at 5% matches the 95% interval: reject $H_{0}$ when the null value is outside it"]],
             widths=[1.8, 5.2], header_row=True, center=False, font_size=10)
 
 

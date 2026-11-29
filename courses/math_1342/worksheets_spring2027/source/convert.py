@@ -60,6 +60,7 @@ def inl(xs):
     for x in xs:
         t, c = x["t"], x.get("c")
         if t == "Str":
+            c = c.replace("$", "\\$")      # money, not math (wslib reads $…$ as an equation)
             out.append(re.sub(r"(?<![A-Za-z])([μσpsxn])_([A-Za-z0-9])(?![A-Za-z0-9])", r"\1_{\2}", c))
         elif t in ("Space", "SoftBreak"):
             out.append(" ")

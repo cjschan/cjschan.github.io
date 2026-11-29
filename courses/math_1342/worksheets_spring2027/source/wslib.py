@@ -4,10 +4,22 @@ practice tests, study guides, solutions).
 Every document is built through the Doc class below, so they all share one header
 band, directions box, problem/step layout, table style, callouts and footer.
 
-Inline markup in strings:  **bold**   ~~italic~~   _{subscript}   ^{superscript}
-(Single * is left alone so z*, t* print literally.)
+Inline markup in strings:  **bold**   ~~italic~~   _{subscript}   ^{superscript}   $LaTeX math$
+(Single * is left alone so z*, t* print literally. \\$ prints a literal dollar sign.)
+
+$...$ segments become real Word equations (OMML, editable in Word's equation editor).
+pandoc does the LaTeX -> OMML conversion; results are cached in .omml_cache.json.
 """
+import copy
+import json
 import re
+import subprocess
+import tempfile
+import zipfile
+from pathlib import Path
+from lxml import etree
+
+from mathconv import to_tex
 from docx import Document
 from docx.enum.section import WD_ORIENT
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
@@ -37,6 +49,95 @@ CONTENT_W = 7.0  # inches (Letter with 0.75" margins)
 
 def rgb(h):
     return RGBColor.from_string(h)
+
+
+# ---------------------------------------------------------------- real equations (LaTeX -> OMML via pandoc)
+M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+_CACHE_PATH = Path(__file__).with_name(".omml_cache.json")
+try:
+    _OMML = json.loads(_CACHE_PATH.read_text())
+except (OSError, ValueError):
+    _OMML = {}
+import os
+_LOG = open(os.environ["MATHLOG"], "a") if os.environ.get("MATHLOG") else None
+_PENDING = []   # (placeholder m:oMath element, tex, color, size) filled in at save time
+
+
+def _convert_batch(texs):
+    """Convert LaTeX snippets to OMML strings with one pandoc run; update the cache."""
+    texs = [t for t in dict.fromkeys(texs) if t not in _OMML]
+    if not texs:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        md, out = Path(tmp, "m.md"), Path(tmp, "m.docx")
+        md.write_text("\n\n".join(f"${t}$" for t in texs) + "\n")
+        subprocess.run(["pandoc", str(md), "-f", "markdown", "-o", str(out)], check=True)
+        root = etree.fromstring(zipfile.ZipFile(out).read("word/document.xml"))
+    paras = root.findall(f".//{{{W_NS}}}body/{{{W_NS}}}p")
+    if len(paras) != len(texs):
+        raise RuntimeError(f"pandoc returned {len(paras)} paragraphs for {len(texs)} math snippets")
+    bad = []
+    for t, p in zip(texs, paras):
+        om = p.find(f"{{{M_NS}}}oMath")
+        if om is None:
+            bad.append(t)
+        else:
+            _OMML[t] = etree.tostring(om, encoding="unicode")
+    if bad:
+        raise ValueError("pandoc could not parse these math snippets: " + " | ".join(bad))
+    _CACHE_PATH.write_text(json.dumps(_OMML, ensure_ascii=False, indent=0, sort_keys=True))
+
+
+def _style_math(om, color=None, size=None):
+    """Give every math run Cambria Math, plus the surrounding text's color and size."""
+    for r in om.iter(f"{{{M_NS}}}r"):
+        rpr = etree.SubElement(r, f"{{{W_NS}}}rPr")
+        mrpr = r.find(f"{{{M_NS}}}rPr")
+        r.remove(rpr)
+        (mrpr.addnext(rpr) if mrpr is not None else r.insert(0, rpr))
+        fonts = etree.SubElement(rpr, f"{{{W_NS}}}rFonts")
+        for a in ("ascii", "hAnsi", "cs", "eastAsia"):
+            fonts.set(f"{{{W_NS}}}{a}", MATH_FONT)
+        if color:
+            etree.SubElement(rpr, f"{{{W_NS}}}color").set(f"{{{W_NS}}}val", color)
+        if size:
+            for tag in ("sz", "szCs"):
+                etree.SubElement(rpr, f"{{{W_NS}}}{tag}").set(f"{{{W_NS}}}val", str(int(round(size * 2))))
+
+
+def add_math(p, tex, color=None, size=None):
+    """Append a real Word equation for LaTeX `tex` to paragraph p (filled in at save)."""
+    ph = etree.SubElement(p._p, f"{{{M_NS}}}oMath")
+    _PENDING.append((ph, tex.strip(), color, size))
+    if _LOG is not None:
+        _LOG.write(tex.strip() + "\n")
+    return ph
+
+
+def flush_math():
+    """Convert any pending equations (one pandoc run) and drop them into place."""
+    global _PENDING
+    if not _PENDING:
+        return
+    _convert_batch([t for _, t, _, _ in _PENDING])
+    paras = set()
+    for ph, tex, color, size in _PENDING:
+        om = etree.fromstring(_OMML[tex])
+        _style_math(om, color, size)
+        p = ph.getparent()
+        p.replace(ph, om)
+        paras.add(p)
+    for p in paras:
+        # A paragraph holding nothing but an equation becomes a centered display equation in Word.
+        # A zero-width-space text run keeps it inline, left-aligned like the rest of the text.
+        if not any((t.text or "").strip() for t in p.iter(qn("w:t"))):
+            r = OxmlElement("w:r")
+            t = OxmlElement("w:t")
+            t.text = "\u200b"
+            r.append(t)
+            p.append(r)
+    _PENDING = []
 
 
 # ---------------------------------------------------------------- accessibility helpers
@@ -267,16 +368,28 @@ def add_field(run, instr):
 
 
 # ---------------------------------------------------------------- inline markup
-TOKEN = re.compile(r"(\*\*.+?\*\*|~~.+?~~|_\{.+?\}|\^\{.+?\})")
+TOKEN = re.compile(r"(\\\$|\$[^$]+?\$|\*\*.+?\*\*|~~.+?~~|_\{.+?\}|\^\{.+?\})")
 
 
 def add_runs(p, text, color=None, bold=False, italic=False, size=None, font=None):
-    """Add text with **bold**, *italic*, _{sub}, ^{sup} markup to paragraph p."""
+    """Add text with **bold**, *italic*, _{sub}, ^{sup}, $math$ markup to paragraph p.
+    Unicode-typed math (x̄, p̂, H₀, √(…) …) in strings without $…$ is turned into
+    equations here too (mathconv.to_tex), so computed f-strings get real equations."""
+    if "$" not in text.replace("\\$", ""):
+        text = to_tex(text)
     for part in TOKEN.split(text):
         if not part:
             continue
         b, i, sub, sup = bold, italic, False, False
-        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+        if part == "\\$":
+            part = "$"
+        elif part.startswith("$") and part.endswith("$") and len(part) > 2:
+            add_math(p, part[1:-1], color=color, size=size)
+            continue
+        elif part.startswith("**") and part.endswith("**") and len(part) > 4 and "$" in part:
+            add_runs(p, part[2:-2], color=color, bold=True, italic=italic, size=size, font=font)
+            continue
+        elif part.startswith("**") and part.endswith("**") and len(part) > 4:
             part, b = part[2:-2], True
         elif part.startswith("_{") and part.endswith("}"):
             part, sub = part[2:-1], True
@@ -604,4 +717,5 @@ class Doc:
         add_runs(p, f"—  {text}  —", color=MUTED, bold=True, size=10)
 
     def save(self, path):
+        flush_math()
         self.d.save(str(path))
